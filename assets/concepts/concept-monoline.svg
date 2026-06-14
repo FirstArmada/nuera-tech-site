@@ -1,28 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Concept render: neon monoline N app icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-label="Realized pulse-N mark: a single neon stroke that reads as both the letter N and a heartbeat, on an app-icon tile over a phone silhouette">
   <defs>
-    <radialGradient id="m-bg" cx="50%" cy="36%" r="78%">
-      <stop offset="0" stop-color="#16131f"/>
-      <stop offset="1" stop-color="#050509"/>
+    <radialGradient id="ml-page" cx="50%" cy="42%" r="80%">
+      <stop offset="0" stop-color="#0e0d15"/><stop offset="1" stop-color="#050407"/>
     </radialGradient>
-    <linearGradient id="m-tube" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".5" stop-color="#ece2ff"/>
-      <stop offset="1" stop-color="#c4b5fd"/>
+    <radialGradient id="ml-bg" cx="50%" cy="32%" r="82%">
+      <stop offset="0" stop-color="#18141f"/><stop offset="1" stop-color="#040407"/>
+    </radialGradient>
+    <linearGradient id="ml-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <filter id="m-glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="16" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="m-aura" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="42"/>
-    </filter>
+    <linearGradient id="ml-tube" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d9c8ff"/><stop offset="1" stop-color="#9ad9ff"/>
+    </linearGradient>
+    <linearGradient id="ml-halo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="ml-aura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="ml-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>
   </defs>
-  <rect width="800" height="800" rx="180" fill="url(#m-bg)"/>
-  <ellipse cx="400" cy="370" rx="210" ry="250" fill="#8b5cf6" opacity=".3" filter="url(#m-aura)"/>
-  <rect x="298" y="150" width="204" height="440" rx="42" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="6"/>
-  <g filter="url(#m-glow)">
-    <path d="M286 552 V268 L514 552 V268" fill="none" stroke="url(#m-tube)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="514" cy="268" r="20" fill="#22d3ee"/>
+  <rect width="1000" height="500" fill="url(#ml-page)"/>
+  <!-- icon tile (square), centred -->
+  <g transform="translate(310 60)">
+    <rect width="380" height="380" rx="88" fill="url(#ml-bg)"/>
+    <rect width="380" height="380" rx="88" fill="url(#ml-gloss)"/>
+    <rect x="1.5" y="1.5" width="377" height="377" rx="86" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="2"/>
+    <ellipse cx="190" cy="180" rx="120" ry="140" fill="#8b5cf6" opacity=".3" filter="url(#ml-aura)"/>
+    <!-- phone silhouette behind -->
+    <rect x="128" y="64" width="124" height="262" rx="28" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="5"/>
+    <rect x="170" y="82" width="40" height="7" rx="3.5" fill="#ffffff" fill-opacity=".14"/>
+    <!-- outer colored halo — the live "pulse N": one stroke = the letter N + a heartbeat / ECG trace -->
+    <g filter="url(#ml-glow)" opacity=".9">
+      <path d="M120 312V128L174 203L190 168L206 243L260 312V128" fill="none" stroke="url(#ml-halo)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="260" cy="128" r="18" fill="#22d3ee"/>
+    </g>
+    <!-- bright tube core -->
+    <path d="M120 312V128L174 203L190 168L206 243L260 312V128" fill="none" stroke="url(#ml-tube)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="120" cy="128" r="6.5" fill="#ffffff"/>
+    <circle cx="260" cy="312" r="6.5" fill="#ffffff"/>
+    <circle cx="260" cy="128" r="11" fill="#22d3ee"/>
+    <circle cx="260" cy="128" r="5" fill="#eafaff"/>
+    <!-- AI sparkle -->
+    <path d="M306 92 l9 22 22 9 -22 9 -9 22 -9-22 -22-9 22-9z" fill="#c4b5fd" opacity=".95"/>
   </g>
-  <path d="M612 588 l11 28 28 11 -28 11 -11 28 -11-28 -28-11 28-11z" fill="#c4b5fd" opacity=".92"/>
 </svg>

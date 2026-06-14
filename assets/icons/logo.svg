@@ -7,11 +7,11 @@
       <stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
   </defs>
-  <!-- Mark: gradient "N" in a rounded badge (matches favicon / PWA icon) -->
+  <!-- Mark: gradient pulse "N" — letter N + heartbeat — in a rounded badge (matches favicon / PWA icon) -->
   <rect width="40" height="40" rx="11" fill="#0f0d18"/>
   <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-  <path d="M12 28V12L28 28V12" stroke="url(#g)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="28" cy="12" r="2.4" fill="#22d3ee"/>
+  <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
   <!-- Wordmark: Inter, falls back to the system sans stack outside the site -->
   <text x="52" y="28.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-.4" textLength="132" lengthAdjust="spacingAndGlyphs"><tspan fill="#f4f6ff">Nuera </tspan><tspan fill="#22d3ee">Tech</tspan></text>
 </svg>
