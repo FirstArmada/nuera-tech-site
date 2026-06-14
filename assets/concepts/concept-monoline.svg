@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Realized NT mark: a two-tone N and T over a heartbeat, on a phone">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Realized NT mark: a purple N and a cyan T whose crossbar is a heartbeat, on a phone">
   <defs>
     <radialGradient id="m-bg" cx="50%" cy="36%" r="78%">
       <stop offset="0" stop-color="#16131f"/>
@@ -6,7 +6,6 @@
     </radialGradient>
     <linearGradient id="m-n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
     <linearGradient id="m-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67d0fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <linearGradient id="m-p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
     <filter id="m-glow" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="11" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -19,11 +18,10 @@
   <ellipse cx="400" cy="370" rx="210" ry="250" fill="#8b5cf6" opacity=".3" filter="url(#m-aura)"/>
   <rect x="298" y="150" width="204" height="440" rx="42" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="6"/>
   <g filter="url(#m-glow)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M310 423V279L366 423V279" stroke="url(#m-n)" stroke-width="33.6"/>
-    <path d="M382 279H490" stroke="url(#m-t)" stroke-width="36.8"/>
-    <path d="M436 279V423" stroke="url(#m-t)" stroke-width="36.8"/>
-    <path d="M314 459H354L363.6 443L374.8 475L384.4 459H482" stroke="url(#m-p)" stroke-width="14.4"/>
-    <circle cx="482" cy="459" r="12" fill="#22d3ee" stroke="none"/>
+    <path d="M304 459V315L360 459V315" stroke="url(#m-n)" stroke-width="33.6"/>
+    <path d="M368 331H392L404 291L416 363L428 331H496" stroke="url(#m-t)" stroke-width="30.4"/>
+    <path d="M432 331V459" stroke="url(#m-t)" stroke-width="33.6"/>
+    <circle cx="496" cy="331" r="13.6" fill="#22d3ee" stroke="none"/>
   </g>
   <path d="M612 588 l11 28 28 11 -28 11 -11 28 -11-28 -28-11 28-11z" fill="#c4b5fd" opacity=".92"/>
 </svg>

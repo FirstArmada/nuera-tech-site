@@ -502,20 +502,18 @@
         <stop offset="1" stop-color="#22d3ee"/>
       </linearGradient>
       <linearGradient id="nmN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
-      <linearGradient id="nmT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cc6f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-      <linearGradient id="nmP" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="nmT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67d0fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
     </defs>
-    <!-- Live master mark — the "NT" monogram: N (purple) + T (cyan) standing on a purple→cyan
-         heartbeat / ECG pulse. The two-tone split mirrors the "Nuera" / "Tech" wordmark; the pulse
-         carries the "we bring your device back to life" idea, capped by a cyan live node. -->
+    <!-- Live master mark — the "NT" monogram: N (purple) + T (cyan) whose crossbar IS a heartbeat /
+         ECG trace, capped by a cyan live node. One element reads as both the T and the pulse; the
+         two-tone split mirrors the "Nuera" / "Tech" wordmark. "We bring your device back to life." -->
     <symbol id="nuera-mark" viewBox="0 0 40 40">
       <rect width="40" height="40" rx="11" fill="#0f0d18"/>
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-      <path d="M8.5 27V9L15.5 27V9" fill="none" stroke="url(#nmN)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M17.5 9H31" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M24.25 9V27" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M9 31.5H14L15.2 29.5L16.6 33.5L17.8 31.5H30" fill="none" stroke="url(#nmP)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="30" cy="31.5" r="1.5" fill="#22d3ee"/>
+      <path d="M8 29V11L15 29V11" fill="none" stroke="url(#nmN)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 13H19L20.5 8L22 17L23.5 13H32" fill="none" stroke="url(#nmT)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 13V29" fill="none" stroke="url(#nmT)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="13" r="1.7" fill="#22d3ee"/>
     </symbol>
     <!-- LEGACY (superseded): the angular geometric "N" the brand shipped before the pulse mark.
          Kept only for the before/after on the Direction slide. -->
@@ -924,7 +922,7 @@
         <div class="bc-slide-head bc-reveal">
           <span class="bc-num">12 / Direction</span>
           <h2>The mark, brought to life</h2>
-          <p class="sub">The badge used to be a single geometric "N" — but Nuera Tech is <strong>N + T</strong>. It now ships as the <strong>"NT" monogram</strong>: N in the purple gradient, T in cyan (the same "Nuera" / "Tech" colour split), standing on a purple→cyan heartbeat pulse. "We bring your device back to life." This is the live mark across the site, the favicon, and the app icons.</p>
+          <p class="sub">The badge used to be a single geometric "N" — but Nuera Tech is <strong>N + T</strong>. It now ships as the <strong>"NT" monogram</strong>: N in the purple gradient, T in cyan — and the T's crossbar <em>is</em> the heartbeat, a cyan ECG pulse capped by a live node. "We bring your device back to life." This is the live mark across the site, the favicon, and the app icons.</p>
         </div>
 
         <div class="bc-dir-grid bc-grid bc-g2 bc-reveal">
@@ -937,8 +935,8 @@
           <div class="bc-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
             <span class="bc-tag">Now live</span>
             <svg class="brand-mark bc-dir-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <h3>Two-tone "NT" + pulse</h3>
-            <p>Both initials, clearly: N purple, T cyan, over an unmistakable heartbeat / ECG line — energetic and unmistakably Nuera Tech. The letters read right down to the 16px favicon.</p>
+            <h3>Two-tone "NT" · T = the pulse</h3>
+            <p>Both initials, clearly: N purple, T cyan — and the T's crossbar doubles as a heartbeat / ECG line with a live node. Energetic, unmistakably Nuera Tech, and the letters read right down to the favicon.</p>
           </div>
         </div>
 

@@ -2,7 +2,6 @@
   <defs>
     <linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
     <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67d0fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <linearGradient id="gPulse" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
     <radialGradient id="bg" cx="0.5" cy="0.36" r="0.85">
       <stop stop-color="#16131f"/>
       <stop offset="1" stop-color="#07070c"/>
@@ -14,12 +13,12 @@
   </defs>
   <rect width="512" height="512" rx="116" fill="url(#bg)"/>
   <rect x="6" y="6" width="500" height="500" rx="112" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
-  <!-- "NT" monogram: N (purple) + T (cyan, slightly heavier) over a subtle purple->cyan heartbeat pulse -->
+  <!-- "NT" monogram: N (purple) + T (cyan) whose crossbar IS a heartbeat / ECG trace,
+       capped by a cyan live node. One element reads as both the T and the pulse. -->
   <g filter="url(#glow)">
-    <path d="M108.8 345.6V115.2L198.4 345.6V115.2" fill="none" stroke="url(#gN)" stroke-width="53.76" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M224 115.2H396.8" fill="none" stroke="url(#gT)" stroke-width="58.88" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M310.4 115.2V345.6" fill="none" stroke="url(#gT)" stroke-width="58.88" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M115.2 403.2H179.2L194.56 377.6L212.48 428.8L227.84 403.2H384" fill="none" stroke="url(#gPulse)" stroke-width="23.04" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="384" cy="403.2" r="19.2" fill="#22d3ee"/>
+    <path d="M102.4 371.2V140.8L192 371.2V140.8" fill="none" stroke="url(#gN)" stroke-width="53.76" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M204.8 166.4H243.2L262.4 102.4L281.6 217.6L300.8 166.4H409.6" fill="none" stroke="url(#gT)" stroke-width="48.64" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M307.2 166.4V371.2" fill="none" stroke="url(#gT)" stroke-width="53.76" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="409.6" cy="166.4" r="21.76" fill="#22d3ee"/>
   </g>
 </svg>
