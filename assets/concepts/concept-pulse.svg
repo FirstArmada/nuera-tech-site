@@ -1,25 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Concept render: pulse-line NUERA TECH lockup">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-label="Concept render: pulse-line NUERA TECH lockup — a heartbeat line running through a phone outline in the purple-to-cyan gradient">
   <defs>
-    <linearGradient id="p-grad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#c4b5fd"/>
-      <stop offset=".5" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#22d3ee"/>
+    <linearGradient id="pl-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
-    <radialGradient id="p-bg" cx="50%" cy="38%" r="82%">
-      <stop offset="0" stop-color="#121019"/>
-      <stop offset="1" stop-color="#070709"/>
+    <radialGradient id="pl-bg" cx="50%" cy="34%" r="84%">
+      <stop offset="0" stop-color="#131019"/><stop offset="1" stop-color="#070709"/>
     </radialGradient>
-    <filter id="p-glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="7" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <filter id="pl-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <filter id="pl-aura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
   </defs>
-  <rect width="1200" height="900" rx="40" fill="url(#p-bg)"/>
-  <rect x="516" y="118" width="168" height="338" rx="32" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="6"/>
-  <rect x="566" y="150" width="68" height="9" rx="4.5" fill="#ffffff" fill-opacity=".4"/>
-  <path d="M110 300 H452 l34 0 28 -128 44 244 36 -168 30 96 40 -44 H1090"
-        fill="none" stroke="url(#p-grad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#p-glow)"/>
-  <text x="600" y="610" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="150" letter-spacing="-4"><tspan fill="#f4f6ff">NUERA </tspan><tspan fill="url(#p-grad)">TECH</tspan></text>
-  <text x="600" y="688" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="700" font-size="38" letter-spacing="13" fill="#9fa9bd">MOBILE PHONE REPAIR &amp; SALES</text>
-  <path d="M980 545 l12 31 31 12 -31 12 -12 31 -12-31 -31-12 31-12z" fill="#c4b5fd"/>
+  <rect width="1000" height="500" fill="url(#pl-bg)"/>
+  <ellipse cx="500" cy="190" rx="340" ry="110" fill="#8b5cf6" opacity=".15" filter="url(#pl-aura)"/>
+  <!-- phone outline the pulse runs through -->
+  <rect x="436" y="72" width="128" height="214" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5"/>
+  <rect x="480" y="88" width="40" height="7" rx="3.5" fill="#ffffff" fill-opacity=".42"/>
+  <!-- soft underglow behind the trace -->
+  <path d="M130 196 H408 q14 -22 28 0 H476 l9 16 14 -134 14 134 9 -16 H592 q14 -24 28 0 H870" fill="none" stroke="url(#pl-grad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".25" filter="url(#pl-aura)"/>
+  <!-- heartbeat / ECG trace -->
+  <path d="M130 196 H408 q14 -22 28 0 H476 l9 16 14 -134 14 134 9 -16 H592 q14 -24 28 0 H870" fill="none" stroke="url(#pl-grad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#pl-glow)"/>
+  <circle cx="499" cy="76" r="6" fill="#eafaff"/>
+  <!-- wordmark -->
+  <text x="500" y="392" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="800" font-size="116" letter-spacing="-3"><tspan fill="#f4f6ff">NUERA </tspan><tspan fill="url(#pl-grad)">TECH</tspan></text>
+  <text x="500" y="434" text-anchor="middle" font-family="Inter,Helvetica,Arial,sans-serif" font-weight="700" font-size="25" letter-spacing="10" fill="#9fa9bd">MOBILE PHONE REPAIR &amp; SALES</text>
+  <!-- AI sparkle -->
+  <path d="M812 372 l10 26 26 10 -26 10 -10 26 -10-26 -26-10 26-10z" fill="#c4b5fd" opacity=".92"/>
 </svg>
