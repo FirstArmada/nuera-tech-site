@@ -175,7 +175,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);   /* DARK alpha — white alpha is invisible on light */
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490; /* darkened so they read as TEXT on light */
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#04231a;--color-on-danger:#fff;--color-on-warning:#3a2a00;
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -186,6 +186,11 @@
       --glow-accent:0 12px 30px -10px rgba(124,58,237,.3);--glow-accent-strong:0 16px 38px -10px rgba(124,58,237,.4);--glow-success:0 14px 34px -12px rgba(15,157,107,.34);
       --focus-ring-color:#7c3aed;--ring:0 0 0 3px rgba(124,58,237,.4);
     }
+    /* Light-theme AA contrast: the dimmed pill counts + footer line fall just under 4.5:1 on the
+       off-white bg (opacity over --color-text-secondary). Lift them to the accessible tertiary ink
+       at full opacity — dark theme already passes, so scope these to light only. */
+    :root[data-theme="light"] .pill:not([aria-checked=true]) .cnt{opacity:1;color:var(--color-text-tertiary)}
+    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
     /* frosted bars: ink → off-white glass */
     :root[data-theme="light"] .header{background:rgba(246,247,251,.72)}
     @media (max-width:600px){:root[data-theme="light"] .header{background:rgba(246,247,251,.85)}}
