@@ -175,7 +175,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);   /* DARK alpha — white alpha is invisible on light */
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490; /* darkened so they read as TEXT on light */
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#01160d;--color-on-danger:#fff;--color-on-warning:#3a2a00; /* on-success darkened: #053527 was 3.9:1 on the light WA green, now ~5.4:1 (WCAG AA) */
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -214,6 +214,11 @@
     :root[data-theme="light"] :is(.hpill,.badge,.spot-pill,.pill,.cta-chip,.hnav a,.mobile-nav a,footer a,.rating-chip,.bundle-list li span,.bundle-row>span:last-child){color:var(--color-text-secondary)}
     :root[data-theme="light"] :is(.hero .lead,.cta p,.review blockquote,.visit-address,.hours td,.trust-strip .ti,.wa-cue b,.cp-type){color:var(--color-text-primary)}
     :root[data-theme="light"] :is(.hero .lead strong,.rating-chip b,.review-who b,.visit-address b,.hnav a:hover,footer a:hover,.hours tr.today th,.hours tr.today td){color:var(--color-text-primary)}
+    /* a11y(light): opacity on already-muted text sinks it below WCAG AA on the off-white canvas
+       (filter counts .6 → ~3.1:1; footer line .75 → ~4.3:1). Drop the opacity and lean on the
+       tertiary ink (5.3:1) so the de-emphasis survives while clearing AA. Dark theme is unaffected. */
+    :root[data-theme="light"] .pill:not([aria-checked=true]) .cnt{opacity:1;color:var(--color-text-tertiary)}
+    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
     /* search field + sort chevron */
     :root[data-theme="light"] .search input{background:rgba(15,18,40,.04)}
     :root[data-theme="light"] .search input:hover{border-color:rgba(15,18,40,.26)}
