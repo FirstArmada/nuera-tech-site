@@ -178,7 +178,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);   /* DARK alpha — white alpha is invisible on light */
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490; /* darkened so they read as TEXT on light */
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#031e15;--color-on-danger:#fff;--color-on-warning:#3a2a00; /* on-success darkened to clear 4.5:1 on the #0f9d6b action green */
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -244,6 +244,12 @@
     :root[data-theme="light"] .visit-status[data-state=open]{color:#0a7d54}
     :root[data-theme="light"] .visit-status[data-state=closed]{color:#b91c1c}
     :root[data-theme="light"] .save-tag span{color:#5b6480}
+    /* opacity-muted text on light → lift to WCAG AA. The .6/.75 opacity that reads fine on
+       the dark canvas dropped these below 4.5:1 on the off-white (count badges 3.05:1,
+       footer fine print 4.39:1). Scoped to light so the dark treatment is untouched. */
+    :root[data-theme="light"] .pill .cnt{opacity:1;color:var(--color-text-tertiary)}
+    :root[data-theme="light"] .pill.rt[aria-checked=true] .cnt{color:var(--color-text-secondary)} /* darker count for the tinted active fill */
+    :root[data-theme="light"] .foot-bottom{opacity:.85}
     /* dark text-halo (for light-text-on-glass) would muddy dark text on light → drop it */
     :root[data-theme="light"] :is(.from b,.rgroup-price .p,.spot-save .save-amt){text-shadow:none}
     /* device modal sheet + backdrop + fab */
@@ -1109,8 +1115,8 @@
         <div class="controls-inner">
           <div class="search" role="search">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 2c4.687 0 8.5 3.813 8.5 8.5 0 2.175-.82 4.161-2.17 5.666l6.036 6.029a.477.477 0 0 1 0 .67.468.468 0 0 1-.666 0l-6.037-6.031A8.466 8.466 0 0 1 10.5 19C5.813 19 2 15.187 2 10.5 2 5.813 5.813 2 10.5 2Zm0 1C6.364 3 3 6.364 3 10.5S6.364 18 10.5 18c4.137 0 7.5-3.364 7.5-7.5S14.637 3 10.5 3Z" clip-rule="evenodd"/></svg>
-            <label for="search" class="sr-only">Search by device model</label>
-            <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search device… e.g. iPhone 13 Pro, Galaxy S24, Pixel 8" aria-controls="grid" />
+            <label for="search" class="sr-only">Search by device or repair</label>
+            <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search device or repair… e.g. iPhone 13 Pro, screen, battery" aria-controls="grid" />
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
             <button class="clear" id="search-clear" type="button" aria-label="Clear search" title="Clear search">×</button>
           </div>
