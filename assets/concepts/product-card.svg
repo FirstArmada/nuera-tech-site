@@ -1,41 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="Concept render: NueraCare membership card close-up with green sheen">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Concept render: NueraCare membership card — matte-black with a foil N mark, gold chip and green sheen, in three-quarter view">
   <defs>
-    <radialGradient id="c-bg" cx="50%" cy="40%" r="80%">
-      <stop offset="0" stop-color="#13121c"/>
-      <stop offset="1" stop-color="#06060b"/>
+    <radialGradient id="pc-bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#14131e"/><stop offset="1" stop-color="#06060b"/>
     </radialGradient>
-    <linearGradient id="c-card" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#15151f"/>
-      <stop offset=".5" stop-color="#0e0e16"/>
-      <stop offset="1" stop-color="#121620"/>
+    <linearGradient id="pc-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1d29"/><stop offset=".5" stop-color="#101019"/><stop offset="1" stop-color="#08080f"/>
     </linearGradient>
-    <radialGradient id="c-sheen" cx="88%" cy="14%" r="60%">
-      <stop offset="0" stop-color="#34d399" stop-opacity=".42"/>
-      <stop offset=".5" stop-color="#34d399" stop-opacity=".1"/>
-      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    <linearGradient id="pc-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34343f"/><stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <radialGradient id="pc-sheen" cx="86%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".55"/><stop offset=".45" stop-color="#34d399" stop-opacity=".12"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="c-n" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c4b5fd"/>
-      <stop offset=".5" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#22d3ee"/>
+    <linearGradient id="pc-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eafff7"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#0e7490"/>
     </linearGradient>
-    <filter id="c-shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="22"/>
-    </filter>
+    <linearGradient id="pc-chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e9b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6d1f"/>
+    </linearGradient>
+    <linearGradient id="pc-spec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pc-amb" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".12"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pc-shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
   </defs>
-  <rect width="1000" height="640" fill="url(#c-bg)"/>
-  <ellipse cx="500" cy="540" rx="360" ry="60" fill="#000" opacity=".55" filter="url(#c-shadow)"/>
-  <rect x="130" y="90" width="740" height="460" rx="40" fill="url(#c-card)" stroke="#23232f" stroke-width="1.5"/>
-  <rect x="130" y="90" width="740" height="460" rx="40" fill="url(#c-sheen)"/>
-  <g transform="translate(186 150)">
-    <rect width="64" height="64" rx="16" fill="#0f0d18"/>
-    <g transform="translate(12 12) scale(1)">
-      <path d="M12 28V12L28 28V12" fill="none" stroke="url(#c-n)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="28" cy="12" r="2.4" fill="#22d3ee"/>
+  <rect width="1200" height="300" fill="url(#pc-bg)"/>
+  <ellipse cx="600" cy="150" rx="420" ry="150" fill="url(#pc-amb)"/>
+  <g transform="rotate(-5 600 150)">
+    <ellipse cx="606" cy="256" rx="232" ry="22" fill="#000" opacity=".5" filter="url(#pc-shadow)"/>
+    <rect x="420" y="52" width="360" height="206" rx="20" fill="url(#pc-edge)"/>
+    <rect x="420" y="46" width="360" height="206" rx="20" fill="url(#pc-face)" stroke="#2c2c3a" stroke-width="1.1"/>
+    <rect x="420" y="46" width="360" height="206" rx="20" fill="url(#pc-sheen)"/>
+    <rect x="420" y="46" width="360" height="206" rx="20" fill="url(#pc-spec)"/>
+    <g transform="translate(446 74)">
+      <rect width="54" height="54" rx="13" fill="#0c0b14" stroke="#34d399" stroke-opacity=".3" stroke-width="1"/>
+      <g transform="translate(11 11)">
+        <path d="M12 28V12L28 28V12" fill="none" stroke="url(#pc-foil)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28" cy="12" r="2.6" fill="#22d3ee"/>
+      </g>
     </g>
+    <text x="754" y="92" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5" fill="#34d399">MEMBERSHIP</text>
+    <g transform="translate(446 150)">
+      <rect width="50" height="38" rx="7" fill="url(#pc-chip)"/>
+      <path d="M0 12.6h50 M0 25.3h50 M17 0v38 M33 0v38" stroke="#8a6d1f" stroke-opacity=".6" stroke-width="1.1"/>
+    </g>
+    <text x="446" y="226" font-family="Inter,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1" fill="#f4f6ff">Nuera<tspan fill="#34d399">Care</tspan></text>
+    <text x="754" y="226" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="2" fill="#aeb6c8">•••• 4666</text>
   </g>
-  <text x="270" y="192" font-family="Inter,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="6" fill="#34d399">MEMBERSHIP</text>
-  <text x="184" y="378" font-family="Inter,Helvetica,Arial,sans-serif" font-size="108" font-weight="800" fill="#f4f6ff">Nuera<tspan fill="#34d399">Care</tspan></text>
-  <text x="186" y="494" font-family="Inter,Helvetica,Arial,sans-serif" font-size="28" font-weight="500" letter-spacing="1" fill="#9fa9bd">Protection plan</text>
-  <text x="814" y="494" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="30" font-weight="600" letter-spacing="3" fill="#9fa9bd">•••• 4666</text>
 </svg>
