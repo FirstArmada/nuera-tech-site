@@ -55,9 +55,11 @@ function num(v) {
 // data file — not hardcoded in HTML — so the surcharge/copy stays editable via the
 // sheet/job config without a code change (Rule 1). app.js carries a fallback.
 export function expressConfig() {
+  const enabledEnv = process.env.EXPRESS_ENABLED;
+  const surchargeEnv = num(process.env.EXPRESS_SURCHARGE);
   return {
-    enabled: (process.env.EXPRESS_ENABLED ?? 'true') !== 'false',
-    surcharge: num(process.env.EXPRESS_SURCHARGE) ?? 49, // flat per-visit priority fee (CAD)
+    enabled: enabledEnv === undefined ? true : enabledEnv !== 'false',
+    surcharge: surchargeEnv === null ? 49 : surchargeEnv, // flat per-visit priority fee (CAD)
     label: 'NueraExpress',
     tagline: 'Same-day · on-site · urgent',
     eta: 'Same-day — we come to you',
