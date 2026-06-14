@@ -37,8 +37,8 @@
     <g transform="translate(446 74)">
       <rect width="54" height="54" rx="13" fill="#0c0b14" stroke="#34d399" stroke-opacity=".3" stroke-width="1"/>
       <g transform="translate(11 11)">
-        <path d="M12 28V12L28 28V12" fill="none" stroke="url(#pc-foil)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="28" cy="12" r="2.6" fill="#22d3ee"/>
+        <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#pc-foil)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29" cy="12" r="2.6" fill="#22d3ee"/>
       </g>
     </g>
     <text x="754" y="92" text-anchor="end" font-family="Inter,Helvetica,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5" fill="#34d399">MEMBERSHIP</text>

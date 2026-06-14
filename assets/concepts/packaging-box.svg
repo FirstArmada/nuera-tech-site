@@ -39,8 +39,8 @@
   <g transform="translate(474 184)">
     <rect width="50" height="50" rx="12" fill="#0f0d18"/>
     <g transform="translate(10 10)">
-      <path d="M12 28V12L28 28V12" fill="none" stroke="url(#bx-band)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="28" cy="12" r="2.2" fill="#22d3ee"/>
+      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#bx-band)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="12" r="2.2" fill="#22d3ee"/>
     </g>
     <text x="62" y="36" font-family="Inter,Helvetica,Arial,sans-serif" font-size="32" font-weight="800" fill="#f4f6ff">Nuera<tspan fill="#22d3ee">Tech</tspan></text>
   </g>
