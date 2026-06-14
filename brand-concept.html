@@ -501,14 +501,21 @@
         <stop offset=".45" stop-color="#8b5cf6"/>
         <stop offset="1" stop-color="#22d3ee"/>
       </linearGradient>
+      <linearGradient id="nmN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      <linearGradient id="nmT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cc6f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="nmP" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
     </defs>
-    <!-- Live master mark — the "pulse N": one continuous stroke that reads as both the
-         letter N and a heartbeat / ECG trace, in the brand gradient. Cyan node caps the live end. -->
+    <!-- Live master mark — the "NT" monogram: N (purple) + T (cyan) standing on a purple→cyan
+         heartbeat / ECG pulse. The two-tone split mirrors the "Nuera" / "Tech" wordmark; the pulse
+         carries the "we bring your device back to life" idea, capped by a cyan live node. -->
     <symbol id="nuera-mark" viewBox="0 0 40 40">
       <rect width="40" height="40" rx="11" fill="#0f0d18"/>
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#nueraMarkGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
+      <path d="M8.5 27V9L15.5 27V9" fill="none" stroke="url(#nmN)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.5 9H31" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24.25 9V27" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 31.5H14L15.2 29.5L16.6 33.5L17.8 31.5H30" fill="none" stroke="url(#nmP)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="31.5" r="1.5" fill="#22d3ee"/>
     </symbol>
     <!-- LEGACY (superseded): the angular geometric "N" the brand shipped before the pulse mark.
          Kept only for the before/after on the Direction slide. -->
@@ -917,7 +924,7 @@
         <div class="bc-slide-head bc-reveal">
           <span class="bc-num">12 / Direction</span>
           <h2>The mark, brought to life</h2>
-          <p class="sub">The badge used to be a clean geometric "N". It now ships as the <strong>pulse "N"</strong> — drawn from the concepts the team liked: the same purple→cyan gradient DNA, but a single continuous stroke that doubles as a heartbeat / ECG trace. "We bring your device back to life." This is the live mark across the site, the favicon, and the app icons.</p>
+          <p class="sub">The badge used to be a single geometric "N" — but Nuera Tech is <strong>N + T</strong>. It now ships as the <strong>"NT" monogram</strong>: N in the purple gradient, T in cyan (the same "Nuera" / "Tech" colour split), standing on a purple→cyan heartbeat pulse. "We bring your device back to life." This is the live mark across the site, the favicon, and the app icons.</p>
         </div>
 
         <div class="bc-dir-grid bc-grid bc-g2 bc-reveal">
@@ -925,13 +932,13 @@
             <span class="bc-tag">Before</span>
             <svg class="brand-mark bc-dir-mark" aria-hidden="true"><use href="#nuera-mark-legacy"/></svg>
             <h3>Geometric "N"</h3>
-            <p>The mark we shipped before — a confident but static angular monogram in the purple→cyan gradient on an ink tile.</p>
+            <p>The mark we shipped before — a single angular "N" in the purple→cyan gradient on an ink tile. Confident, but it only told half the name.</p>
           </div>
           <div class="bc-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
             <span class="bc-tag">Now live</span>
             <svg class="brand-mark bc-dir-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <h3>Pulse "N"</h3>
-            <p>One unbroken neon stroke that reads as both the "N" and a heartbeat — warmer and more energetic, still unmistakably Nuera. Legible right down to the 16px favicon.</p>
+            <h3>Two-tone "NT" + pulse</h3>
+            <p>Both initials, clearly: N purple, T cyan, over an unmistakable heartbeat / ECG line — energetic and unmistakably Nuera Tech. The letters read right down to the 16px favicon.</p>
           </div>
         </div>
 
@@ -939,10 +946,10 @@
         <p class="sub" style="margin:6px 0 0">The frames that shaped the now-live pulse mark — a neon single-stroke "N" and a heartbeat lockup. Each carries a copy-ready prompt for generating a polished raster render.</p>
         <div class="bc-grid bc-g2 bc-reveal" style="margin-top:var(--space-3)">
           <figure class="bc-slot" data-slot>
-            <img src="/assets/concepts/concept-monoline.svg" alt="Realized pulse-N mark rendered as a neon stroke over a phone" />
+            <img src="/assets/concepts/concept-monoline.svg" alt="Realized two-tone NT mark with a heartbeat, rendered over a phone" />
             <div class="bc-slot-ph">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-              <span class="bc-slot-label">Pulse "N" — the live app-icon mark</span>
+              <span class="bc-slot-label">Two-tone "NT" — the live app-icon mark</span>
               <span class="bc-slot-hint">Single gradient neon-tube stroke over a phone silhouette on black.</span>
               <button class="bc-slot-copy" type="button" data-copy-target="#p-concept-monoline" aria-label="Copy image prompt for the monoline concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
             </div>

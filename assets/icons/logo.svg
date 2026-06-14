@@ -1,17 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 40" width="192" height="40" fill="none" role="img" aria-label="Nuera Tech">
   <title>Nuera Tech</title>
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c4b5fd"/>
-      <stop offset=".45" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
+    <linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67d0fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="gP" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
   </defs>
-  <!-- Mark: gradient pulse "N" — letter N + heartbeat — in a rounded badge (matches favicon / PWA icon) -->
+  <!-- Mark: two-tone "NT" (N purple, T cyan) over a purple->cyan heartbeat pulse (matches favicon / PWA icon) -->
   <rect width="40" height="40" rx="11" fill="#0f0d18"/>
   <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-  <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
+  <path d="M8.5 27V9L15.5 27V9" fill="none" stroke="url(#gN)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.5 9H31" fill="none" stroke="url(#gT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24.25 9V27" fill="none" stroke="url(#gT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 31.5H14L15.2 29.5L16.6 33.5L17.8 31.5H30" fill="none" stroke="url(#gP)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="30" cy="31.5" r="1.5" fill="#22d3ee"/>
   <!-- Wordmark: Inter, falls back to the system sans stack outside the site -->
   <text x="52" y="28.5" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-.4" textLength="132" lengthAdjust="spacingAndGlyphs"><tspan fill="#f4f6ff">Nuera </tspan><tspan fill="#22d3ee">Tech</tspan></text>
 </svg>

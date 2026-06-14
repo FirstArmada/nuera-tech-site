@@ -440,19 +440,28 @@
         <stop offset=".45" stop-color="#8b5cf6"/>
         <stop offset="1" stop-color="#22d3ee"/>
       </linearGradient>
+      <linearGradient id="nmN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      <linearGradient id="nmT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5cc6f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="nmP" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
     </defs>
-    <!-- Pulse "N": one stroke that reads as both the letter N and a heartbeat. -->
+    <!-- "NT" monogram: N (purple) + T (cyan) standing on a purple→cyan heartbeat / ECG pulse. -->
     <symbol id="nuera-mark" viewBox="0 0 40 40">
       <rect width="40" height="40" rx="11" fill="#0f0d18"/>
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#nueraMarkGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
+      <path d="M8.5 27V9L15.5 27V9" fill="none" stroke="url(#nmN)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.5 9H31" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24.25 9V27" fill="none" stroke="url(#nmT)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 31.5H14L15.2 29.5L16.6 33.5L17.8 31.5H30" fill="none" stroke="url(#nmP)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="31.5" r="1.5" fill="#22d3ee"/>
     </symbol>
     <!-- single-colour mark: inherits currentColor, no badge fill — used for the mono/grayscale lockups -->
     <symbol id="nuera-mark-flat" viewBox="0 0 40 40">
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-opacity=".32"/>
-      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="29" cy="12" r="2.4" fill="currentColor"/>
+      <path d="M8.5 27V9L15.5 27V9" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.5 9H31" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24.25 9V27" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 31.5H14L15.2 29.5L16.6 33.5L17.8 31.5H30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="31.5" r="1.5" fill="currentColor"/>
     </symbol>
   </svg>
   <div class="aurora" aria-hidden="true"></div>
