@@ -4,7 +4,7 @@
  * (immutable). pricing-data.json uses stale-while-revalidate: still fetched at runtime,
  * just served fast from cache then refreshed in the background (Rule 1 intact).
  */
-const VERSION = 'nuera-v10';
+const VERSION = 'nuera-v11';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -22,6 +22,7 @@ const PRECACHE = [
   '/assets/js/chat.js',
   '/assets/js/brand.js',
   '/assets/js/brand-concept.js',
+  '/assets/js/carousel.js',
   '/assets/fonts/inter-var-latin.woff2',
   '/assets/icons/favicon.svg',
   '/assets/icons/favicon-32.png',

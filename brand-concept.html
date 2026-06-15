@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
-  <title>Nuera Tech — Brand Concept Board</title>
-  <meta name="description" content="A first-round editorial brand concept board for Nuera Tech and its sub-brand family — NueraCare, NueraExpress and NueraTrade. Logo system, typography, palette, icons, patterns, product & packaging mockups, signage and photography direction." />
+  <title>Nuera Tech — Brand Concept</title>
+  <meta name="description" content="The Nuera Tech brand concept — a premium identity for an honest, fast phone-repair brand in Guelph: the pulse-mark, the NueraCare / NueraExpress / NueraTrade family, the palette, and the full deck." />
   <meta name="theme-color" content="#07070c" />
   <meta name="color-scheme" content="dark light" />
   <!-- Theme bootstrap: BLOCKING + same-origin (CSP is script-src 'self'); sets <html data-theme> before first paint. -->
@@ -14,13 +14,13 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nuera Tech" />
-  <meta property="og:title" content="Nuera Tech — Brand Concept Board" />
-  <meta property="og:description" content="First-round identity concept board: logo system, sub-brand family, palette, mockups, signage & photography direction." />
+  <meta property="og:title" content="Nuera Tech — Brand Concept" />
+  <meta property="og:description" content="A premium brand concept for Nuera Tech: pulse-mark, sub-brand family, palette and the full deck." />
   <meta property="og:url" content="https://nuera.talha-k.com/brand-concept" />
   <meta property="og:image" content="https://nuera.talha-k.com/assets/icons/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nuera Tech — Brand Concept Board" />
-  <meta name="twitter:description" content="First-round identity concept board for Nuera Tech." />
+  <meta name="twitter:title" content="Nuera Tech — Brand Concept" />
+  <meta name="twitter:description" content="A premium brand concept for Nuera Tech." />
 
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
@@ -32,6 +32,7 @@
 
   <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/assets/js/brand-concept.js" />
+  <link rel="modulepreload" href="/assets/js/carousel.js" />
 
   <style>
     /* ===== Fonts ===== */
@@ -154,10 +155,6 @@
     :root[data-theme="light"] .bc-subnav a[aria-current=true]{color:#fff}
     :root[data-theme="light"] :is(.bc-cover p,.bc-card p,.bc-chip){color:var(--color-text-secondary)}
     :root[data-theme="light"] :is(.bc-word,.bc-quote){color:var(--color-text-primary)}
-    :root[data-theme="light"] .bc-adj.p{color:#6d28d9}
-    :root[data-theme="light"] .bc-adj.c{color:#0e7490}
-    :root[data-theme="light"] .bc-adj.g{color:#0a7d54}
-    :root[data-theme="light"] .bc-adj.a{color:#b45309}
     :root[data-theme="light"] .bc-prompt-head .t{color:#9fa9bd}
     :root[data-theme="light"] .bc-toast{background:rgba(246,247,251,.96);color:var(--color-text-primary)}
     /* Illustrative mockups/renders adapt to the light product too (only the literal colour
@@ -197,13 +194,8 @@
     :root[data-theme="light"] .bc-photo .tag{background:rgba(246,247,251,.72);color:var(--color-text-primary)}
     :root[data-theme="light"] .bc-photo .dir{background:linear-gradient(0deg,rgba(246,247,251,.95),rgba(246,247,251,.5) 60%,transparent)}
     :root[data-theme="light"] .bc-photo .dir p{color:var(--color-text-secondary)}
-    :root[data-theme="light"] .bc-adj.g{color:#066b43}
     :root[data-theme="light"] .bc-disclaimer p{color:var(--color-text-secondary)}
     :root[data-theme="light"] .bc-disclaimer b{color:var(--color-text-primary)}
-    :root[data-theme="light"] .bc-word span[style*="22d3ee"]{color:#0e7490 !important}
-    :root[data-theme="light"] .bc-word span[style*="34d399"]{color:#066b43 !important} /* NueraCare green → AA on light */
-    :root[data-theme="light"] .bc-word span[style*="8b5cf6"]{color:#6d28d9 !important} /* NueraExpress purple → AA on light */
-    :root[data-theme="light"] .bc-word span[style*="fbbf24"]{color:#92400e !important} /* NueraTrade amber → AA on light (panel-2 needs amber-800) */
     :root[data-theme="light"] .bc-slot-label{color:var(--color-text-secondary)}
     :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
 
@@ -585,9 +577,129 @@
       .bc-reveal{opacity:1;transform:none;transition:none}
       *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
     }
+
+    /* ============================================================
+       PREMIUM REDESIGN — Atomic Design layers (Atoms → Molecules → Organisms)
+       Brand hexes are used verbatim; contrast is solved by container, never by
+       editing the palette. All entrance motion rides the existing .bc-reveal engine
+       so it stays gate-safe under prefers-reduced-motion.
+       ============================================================ */
+
+    /* ---------- ATOMS: brand tokens + glow ---------- */
+    :root{
+      --brand-ink:#07070c;--brand-purple:#8b5cf6;--brand-cyan:#22d3ee;--brand-green:#34d399;--brand-amber:#fbbf24;--brand-near-white:#f4f6ff;
+      --glow-brand:0 18px 48px -14px rgba(139,92,246,.55), 0 10px 30px -16px rgba(34,211,238,.42);
+    }
+    :root[data-theme="light"]{
+      --glow-brand:0 16px 40px -16px rgba(124,58,237,.30), 0 10px 28px -16px rgba(14,116,144,.24);
+    }
+
+    /* ---------- ATOMS: utilities ---------- */
+    /* Dark chip: stays dark in BOTH themes so a bright brand colour reads as text at AA. */
+    .chip-dark{display:inline-flex;align-items:center;gap:7px;background:var(--brand-ink);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-pill);color:var(--brand-near-white)}
+    /* Tailwind-style contrast flip: text inside a bright fill becomes Ink in light theme. */
+    .on-bright{color:var(--brand-ink)}
+    :root[data-theme="light"] .on-bright{color:var(--brand-ink)}
+
+    /* Button atoms */
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-2)}
+    .btn-ghost:hover{background:var(--panel-2);border-color:var(--border)}
+    .btn-glow{transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),background var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out)}
+    .btn-glow:hover{transform:translateY(-2px);box-shadow:var(--glow-brand)}
+    .btn-glow:active{transform:scale(.97)}
+
+    /* Logo "heartbeat": gentle scale + purple→cyan glow shift. Reduced-motion global block settles it. */
+    @keyframes nuera-pulse{
+      0%,100%{transform:scale(1);filter:drop-shadow(0 6px 16px rgba(139,92,246,.28))}
+      50%{transform:scale(1.05);filter:drop-shadow(0 12px 32px rgba(34,211,238,.5))}
+    }
+    .logo-pulse{animation:nuera-pulse 2.6s ease-in-out infinite;transform-origin:50% 50%;will-change:transform,filter}
+
+    /* Staggered scroll/load entrance — pure CSS atop the existing .bc-reveal → .in reveal. */
+    .bc-reveal.in{transition-delay:calc(var(--i,0) * 70ms)}
+
+    /* ---------- ORGANISM: hero ---------- */
+    .nt-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-3);padding-block:clamp(44px,9vw,116px) clamp(36px,6vw,72px);max-width:62ch;margin-inline:auto}
+    .nt-hero-mark{height:clamp(62px,13vw,108px);width:clamp(62px,13vw,108px);margin:0 auto}
+    .nt-hero-h{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:var(--fw-display);letter-spacing:-.04em;line-height:1.02;margin:0}
+    .nt-hero-sub{font-size:var(--fs-lead);line-height:1.6;margin:0 auto}
+    .nt-hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:var(--space-2)}
+
+    /* ---------- shared section scaffolding ---------- */
+    .nt-section{padding-block:clamp(38px,6.5vw,82px);border-top:1px solid var(--border)}
+    .nt-section-head{max-width:64ch;margin-bottom:var(--space-5);display:flex;flex-direction:column;gap:10px}
+    .nt-section-head h2{font-size:clamp(1.7rem,3.6vw,2.7rem);font-weight:var(--fw-display);letter-spacing:-.03em;line-height:1.08;margin:0}
+    .nt-section-head .lead-muted{font-size:var(--fs-lead);line-height:1.55}
+
+    /* ---------- MOLECULE: sub-brand cards ---------- */
+    .nt-subgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    /* Card stays dark in BOTH themes — a deliberate premium "ink island" on the light canvas (Linear/Raycast),
+       so the bright accent name is always AA. */
+    .subbrand-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:var(--radius-24);background:linear-gradient(150deg,#13141f,#0a0b12);border:1px solid var(--border-2);box-shadow:var(--shadow-2);transition:transform var(--dur-base) var(--ease-spring),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-base)}
+    .subbrand-card::after{content:"";position:absolute;inset:0;background:radial-gradient(82% 120% at 100% 0,color-mix(in srgb,var(--accent) 30%,transparent),transparent 60%);pointer-events:none}
+    .subbrand-card:hover{transform:translateY(-4px);box-shadow:var(--glow-brand);border-color:color-mix(in srgb,var(--accent) 40%,var(--border-2))}
+    .subbrand-card>*{position:relative;z-index:1}
+    .sc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .sc-top .brand-mark{height:30px;width:30px}
+    .sc-kind{padding:6px 12px;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+    .sc-name{margin:4px 0 0;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--brand-near-white)}
+    .sc-name .accent-name{color:var(--accent)}
+    .sc-desc{margin:0;color:#b6bdce;font-size:.92rem;line-height:1.5}
+
+    /* ---------- MOLECULE: feature highlights ---------- */
+    .nt-features{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .feature{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--radius-24);background:var(--panel);border:1px solid var(--border);transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out),border-color var(--dur-base)}
+    .feature:hover{transform:translateY(-3px);box-shadow:var(--glow-brand);border-color:var(--border-2)}
+    .feat-ic{width:46px;height:46px;border-radius:14px;justify-content:center;color:var(--brand-cyan)}
+    .feat-ic svg{width:22px;height:22px}
+    .feature h3{margin:0;font-size:1.08rem;letter-spacing:-.01em}
+    .feature p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+
+    /* ---------- ORGANISM: carousel ---------- */
+    .carousel{position:relative}
+    .carousel-viewport{overflow:hidden;border-radius:var(--radius-24);touch-action:pan-y}
+    .carousel-track{display:flex;margin:0;padding:0;list-style:none}
+    .carousel-slide{flex:0 0 100%;min-width:0}
+    .slide-stage{position:relative;aspect-ratio:16/10;margin:0;border-radius:var(--radius-24);overflow:hidden;border:1px solid var(--border-2);background:#0a0b12;box-shadow:var(--shadow-2)}
+    .slide-stage::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover no-repeat;filter:blur(30px) saturate(1.25);transform:scale(1.12);opacity:.42;z-index:0}
+    .slide-stage img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
+    /* not-yet-enhanced / no-JS: a swipeable scroll-snap row, arrows + dots hidden */
+    .carousel:not([data-enhanced]) .carousel-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .carousel:not([data-enhanced]) .carousel-slide{scroll-snap-align:center}
+    .carousel:not([data-enhanced]) :is(.carousel-arrow,.carousel-dots,.carousel-toggle){display:none}
+    /* enhanced: transform-driven track */
+    .carousel[data-enhanced] .carousel-track{transform:translateX(calc(var(--idx,0) * -100%));transition:transform var(--dur-slow) var(--ease-entrance)}
+    .carousel-arrow{position:absolute;top:calc(50% - 28px);transform:translateY(-50%);width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-circle);background:color-mix(in srgb,var(--color-bg) 72%,transparent);border:1px solid var(--border-2);color:var(--text);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
+    .carousel-arrow svg{width:22px;height:22px}
+    .carousel-arrow:hover{background:var(--panel-2);box-shadow:var(--glow-brand)}
+    .carousel-prev{left:12px}
+    .carousel-next{right:12px}
+    .carousel-toggle{position:absolute;top:14px;right:14px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-circle);background:color-mix(in srgb,var(--color-bg) 72%,transparent);border:1px solid var(--border-2);color:var(--text);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2}
+    .carousel-toggle svg{width:18px;height:18px}
+    .carousel-toggle .ic-play{display:none}
+    .carousel-toggle[aria-pressed="false"] .ic-pause{display:none}
+    .carousel-toggle[aria-pressed="false"] .ic-play{display:inline}
+    .carousel-dots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+    .carousel-dots button{width:9px;height:9px;padding:0;border:0;border-radius:var(--radius-circle);background:color-mix(in srgb,var(--text) 26%,transparent);cursor:pointer;transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast)}
+    .carousel-dots button:hover{background:color-mix(in srgb,var(--text) 50%,transparent)}
+    .carousel-dots button[aria-current="true"]{background:var(--brand-cyan);transform:scale(1.35);box-shadow:0 0 10px rgba(34,211,238,.6)}
+
+    /* ---------- ORGANISM: closing CTA ---------- */
+    .nt-cta{margin-block:clamp(40px,7vw,88px) 0}
+    .nt-cta-inner{position:relative;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:clamp(36px,6vw,72px) clamp(20px,5vw,56px);border-radius:var(--radius-32);background:linear-gradient(150deg,#13141f,#0a0b12);border:1px solid var(--border-2);box-shadow:var(--shadow-2)}
+    .nt-cta-inner::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 100% at 50% 0,rgba(139,92,246,.18),transparent 60%),radial-gradient(60% 100% at 90% 100%,rgba(34,211,238,.14),transparent 60%);pointer-events:none}
+    .nt-cta-inner>*{position:relative;z-index:1}
+    .nt-cta-inner h2{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:var(--fw-display);letter-spacing:-.03em;line-height:1.05;margin:0;color:var(--brand-near-white)}
+    .nt-cta-inner .lead-muted{color:#b6bdce}
+
+    @media (max-width:600px){
+      .carousel-arrow{width:40px;height:40px}
+      .carousel-prev{left:6px}.carousel-next{right:6px}
+    }
   </style>
 
   <script type="module" src="/assets/js/brand-concept.js"></script>
+  <script type="module" src="/assets/js/carousel.js"></script>
 </head>
 <body>
   <svg class="brand-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -618,7 +730,7 @@
   <div class="aurora" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
-  <a class="skip" href="#logo-system">Skip to the logo system</a>
+  <a class="skip" href="#hero">Skip to content</a>
 
   <header class="header">
     <div class="wrap header-in">
@@ -656,560 +768,145 @@
   <main id="main">
     <div class="wrap">
 
-      <!-- Brand board (hero) -->
-      <section class="bc-board-wrap" aria-labelledby="board-h">
-        <div class="bc-board-head">
-          <span class="eyebrow">Nuera Tech · Brand concept board · v1</span>
-          <h1 id="board-h">The brand, <span class="grad-text">on one page.</span></h1>
-          <p>The whole Nuera Tech identity at a glance — the pulse “N”, the wordmark, the sub-brand family, the palette and real-world applications. The full system breaks down below.</p>
-        </div>
-        <div class="bc-board">
-
-          <!-- a · primary lockup -->
-          <div class="bc-tile bc-t-logo bc-reveal">
-            <span class="bc-board-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="w">Nuera <span class="t">Tech</span></span></span>
-            <p class="bc-board-sub">NueraCare · NueraExpress · NueraTrade</p>
-          </div>
-
-          <!-- b · sub-brand stack -->
-          <div class="bc-tile bc-t-subbr bc-reveal">
-            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#34d399">Care</span></span>
-            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#8b5cf6">Express</span></span>
-            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#fbbf24">Trade</span></span>
-          </div>
-
-          <!-- c · product shot -->
-          <div class="bc-tile bc-tile--flush bc-tile--shot1 bc-t-prod1 bc-reveal" role="img" aria-label="Hero product shot — a rim-lit repaired phone on ink">
-            <span class="t-tag">Product</span>
-            <div class="t-cap">Rim-lit on ink</div>
-          </div>
-
-          <!-- d · palette (white) -->
-          <div class="bc-tile bc-tile--white bc-t-pal bc-reveal">
-            <div class="bc-bigword">Nuera<span class="t">Tech</span></div>
-            <div class="bc-palstrip">
-              <div><i style="background:#07070c"></i><b>Ink</b><code>#07070c</code></div>
-              <div><i style="background:#8b5cf6"></i><b>Purple</b><code>#8b5cf6</code></div>
-              <div><i style="background:#22d3ee"></i><b>Cyan</b><code>#22d3ee</code></div>
-              <div><i style="background:#34d399"></i><b>Green</b><code>#34d399</code></div>
-              <div><i style="background:#fbbf24"></i><b>Amber</b><code>#fbbf24</code></div>
-            </div>
-          </div>
-
-          <!-- e · repair icon kit + tagline (white) -->
-          <div class="bc-tile bc-tile--white bc-t-kit bc-reveal">
-            <span class="bc-kit-label">Repair-native icons</span>
-            <div class="bc-kiticons" role="img" aria-label="Repair icon set: screen, battery, charge port, warranty, speed and same-day">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.4"/><path d="M11 18h2"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="16" height="9" rx="2"/><path d="M22 11v3"/><path d="M6 12.5h3"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0z"/><path d="M12 15.5V22"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </div>
-            <span class="bc-tagchip">Phone repair that's always cheaper.</span>
-          </div>
-
-          <!-- f · rail: near-white + signature gradient -->
-          <div class="bc-tile bc-t-rail bc-reveal">
-            <div class="bc-rail-block"><b>Near-white</b><code>#f4f6ff</code></div>
-            <div class="bc-rail-block"><b>Signature gradient</b><code>#8b5cf6 → #22d3ee</code></div>
-            <div class="bc-rail-grad" aria-hidden="true"></div>
-          </div>
-
-          <!-- g · NueraCare membership (purple) -->
-          <div class="bc-tile bc-tile--purple bc-t-card bc-reveal">
-            <div class="bc-mock-card" style="--accent:#34d399" role="img" aria-label="NueraCare membership card concept">
-              <div class="top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="kind">Membership</span></div>
-              <div class="name">Nuera<span>Care</span></div>
-              <div class="meta"><span>Protection plan</span><span>•••• 4666</span></div>
-            </div>
-            <div class="bc-ticket"><span>Same-day <span class="t">fast-lane</span> ticket</span><span>EXP-208</span></div>
-          </div>
-
-          <!-- h · storefront sign -->
-          <div class="bc-tile bc-tile--flush bc-tile--store bc-t-store bc-reveal" role="img" aria-label="Illuminated storefront sign concept">
-            <div class="bc-signtile">
-              <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-              <span class="sw">Nuera<span class="t">Tech</span></span>
-              <span class="ss">Guelph</span>
-            </div>
-          </div>
-
-          <!-- i · window decal -->
-          <div class="bc-tile bc-t-decal bc-reveal">
-            <div class="bc-decalrow"><b>Walk-ins welcome</b><span>Same-day</span></div>
-            <div class="bc-decalrow"><span>Mon–Sat</span><span>10–7</span></div>
-            <div class="bc-decalrow"><span>Window decal</span><span style="color:var(--green-lt);font-weight:700">WhatsApp</span></div>
-          </div>
-
-          <!-- j · shop interior -->
-          <div class="bc-tile bc-tile--flush bc-tile--bench bc-t-inter bc-reveal" role="img" aria-label="Shop interior with a neon-lit repair bench">
-            <span class="t-tag">Interior</span>
-            <div class="t-cap">The repair bench</div>
-          </div>
-
-          <!-- k · product shot + brand promise -->
-          <div class="bc-tile bc-tile--flush bc-tile--shot2 bc-t-prod2 bc-reveal" role="img" aria-label="Product shot carrying the brand promise">
-            <div class="t-cap">Speed, trust &amp; <span class="t">honest pricing.</span></div>
-          </div>
-
+      <!-- ========== HERO (organism) ========== -->
+      <section class="nt-hero" id="hero" aria-labelledby="hero-h">
+        <svg class="brand-mark nt-hero-mark logo-pulse bc-reveal" style="--i:0" aria-hidden="true" focusable="false"><use href="#nuera-mark"/></svg>
+        <span class="eyebrow bc-reveal" style="--i:1">Nuera Tech · Brand concept</span>
+        <h1 id="hero-h" class="nt-hero-h bc-reveal" style="--i:2">Phone repair, <span class="grad-text">leveled up.</span></h1>
+        <p class="nt-hero-sub lead-muted bc-reveal" style="--i:3">A premium identity for an honest, fast repair brand in Guelph — one pulse-mark, a sub-brand family, and a palette tuned to read on ink or in daylight.</p>
+        <div class="nt-hero-cta bc-reveal" style="--i:4">
+          <a class="btn btn-wa btn-glow" href="https://wa.me/12269784666" target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.768-.967z"/></svg>
+            <span>Book on WhatsApp</span>
+          </a>
+          <a class="btn btn-ghost btn-glow" href="#showcase">View the deck</a>
         </div>
       </section>
 
-      <nav class="bc-subnav" aria-label="Concept board sections">
-        <div class="bc-subnav-inner">
-          <a href="#positioning">Positioning</a>
-          <a href="#logo-system">Logo system</a>
-          <a href="#type">Type</a>
-          <a href="#color">Colour</a>
-          <a href="#icons">Icons</a>
-          <a href="#patterns">Patterns</a>
-          <a href="#products">Products</a>
-          <a href="#packaging">Packaging</a>
-          <a href="#signage">Signage</a>
-          <a href="#photography">Photography</a>
-          <a href="#voice">Voice</a>
-          <a href="#direction">Direction</a>
-          <a href="#appendix">Appendix</a>
+      <!-- ========== SUB-BRAND CARDS (molecule) ========== -->
+      <section class="nt-section" id="sub-brands" aria-labelledby="sub-h">
+        <div class="nt-section-head bc-reveal">
+          <span class="eyebrow">One mark, a family</span>
+          <h2 id="sub-h">The Nuera sub-brands</h2>
+          <p class="lead-muted">Three services, one system — each owns a colour from the core palette, never a new one.</p>
         </div>
-      </nav>
+        <div class="nt-subgrid">
+          <article class="subbrand-card bc-reveal" style="--accent:#34d399;--i:0">
+            <div class="sc-top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="sc-kind chip-dark">Protection</span></div>
+            <h3 class="sc-name">Nuera<span class="accent-name">Care</span></h3>
+            <p class="sc-desc">90-day warranty &amp; device-protection membership — peace of mind after every repair.</p>
+          </article>
+          <article class="subbrand-card bc-reveal" style="--accent:#8b5cf6;--i:1">
+            <div class="sc-top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="sc-kind chip-dark">Fast-lane</span></div>
+            <h3 class="sc-name">Nuera<span class="accent-name">Express</span></h3>
+            <p class="sc-desc">Same-day priority repair — skip the queue and walk out before lunch.</p>
+          </article>
+          <article class="subbrand-card bc-reveal" style="--accent:#fbbf24;--i:2">
+            <div class="sc-top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="sc-kind chip-dark">Trade-in</span></div>
+            <h3 class="sc-name">Nuera<span class="accent-name">Trade</span></h3>
+            <p class="sc-desc">Trade-in &amp; certified refurbished devices — fair value, fully tested.</p>
+          </article>
+        </div>
+      </section>
 
-      <!-- Positioning -->
-      <section class="bc-slide" id="positioning">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">01 / Positioning</span>
-          <h2>The honest, fast repair brand for Guelph</h2>
-          <p class="sub">Nuera Tech fixes iPhone, Samsung, Pixel &amp; iPad at transparent prices that beat other shops — same-day, 90-day warranty, booked over WhatsApp. The identity should feel like a well-funded consumer startup: confident, premium and approachable.</p>
+      <!-- ========== FEATURE HIGHLIGHTS (molecule) ========== -->
+      <section class="nt-section" id="features" aria-labelledby="feat-h">
+        <div class="nt-section-head bc-reveal">
+          <span class="eyebrow">Why Nuera</span>
+          <h2 id="feat-h">Built to feel premium</h2>
         </div>
-        <div class="bc-grid bc-g2">
-          <div class="bc-card bc-reveal">
-            <span class="bc-tag">Audience</span>
-            <h3 style="margin-top:12px">Who it's for</h3>
-            <p>University of Guelph students, busy professionals and local residents who need their device back today — without the mall-chain runaround or surprise pricing.</p>
+        <div class="nt-features">
+          <div class="feature bc-reveal" style="--i:0">
+            <span class="feat-ic chip-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+            <h3>Same-day turnaround</h3>
+            <p>Most screen, battery and charge-port repairs done while you wait — no overnight drop-off.</p>
           </div>
-          <div class="bc-card bc-reveal">
-            <span class="bc-tag">Brand feel</span>
-            <h3 style="margin-top:12px">How it should feel</h3>
-            <div class="bc-adjs">
-              <span class="bc-adj p">Premium</span>
-              <span class="bc-adj c">Trustworthy</span>
-              <span class="bc-adj g">Fast</span>
-              <span class="bc-adj a">Honest</span>
-              <span class="bc-adj">Local</span>
-            </div>
+          <div class="feature bc-reveal" style="--i:1">
+            <span class="feat-ic chip-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Trust, warranted</h3>
+            <p>Every fix is backed by a 90-day NueraCare warranty and genuine-grade parts.</p>
+          </div>
+          <div class="feature bc-reveal" style="--i:2">
+            <span class="feat-ic chip-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+            <h3>Honest pricing</h3>
+            <p>Up-front prices that are always cheaper — quoted before we start, no surprises.</p>
           </div>
         </div>
       </section>
 
-      <!-- Logo system & architecture -->
-      <section class="bc-slide" id="logo-system">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">02 / Logo system &amp; architecture</span>
-          <h2>One mark, a family of services</h2>
-          <p class="sub">The gradient "N" badge anchors a master brand and three endorsed sub-brands. Each sub-brand keeps the mark and the wordmark structure, differentiated only by a colour-coded suffix.</p>
+      <!-- ========== CAROUSEL (organism) ========== -->
+      <section class="nt-section" id="showcase" aria-labelledby="show-h">
+        <div class="nt-section-head bc-reveal">
+          <span class="eyebrow">The concept deck</span>
+          <h2 id="show-h">Inside the identity</h2>
+          <p class="lead-muted">Brand boards and guideline spreads — the full Nuera Tech system at a glance.</p>
         </div>
-
-        <div class="bc-grid bc-g2">
-          <div class="bc-card bc-reveal">
-            <h3>Master lockup</h3>
-            <p style="margin-bottom:20px">Wordmark in Inter 800, "Tech" in brand cyan.</p>
-            <span class="bc-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="bc-word">Nuera <span style="color:#22d3ee">Tech</span></span></span>
-            <div class="bc-clearspace">
-              <div class="frame"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg></div>
-              <p style="margin:0;color:var(--muted);font-size:.86rem;max-width:24ch">Minimum clear-space = the height of the "N" on all sides.</p>
-            </div>
-          </div>
-          <div class="bc-card bc-reveal">
-            <h3>Sub-brand suffixes</h3>
-            <p style="margin-bottom:18px">Same mark, colour-coded suffix.</p>
-            <div style="display:flex;flex-direction:column;gap:16px">
-              <span class="bc-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="bc-word">Nuera<span style="color:#34d399">Care</span></span></span>
-              <span class="bc-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="bc-word">Nuera<span style="color:#8b5cf6">Express</span></span></span>
-              <span class="bc-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="bc-word">Nuera<span style="color:#fbbf24">Trade</span></span></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bc-arch bc-reveal" aria-label="Brand architecture diagram">
-          <div class="bc-arch-master"><span class="bc-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="bc-word">Nuera <span style="color:#22d3ee">Tech</span></span></span></div>
-          <div class="bc-arch-stem" aria-hidden="true"></div>
-          <div class="bc-arch-children">
-            <div class="bc-arch-node" style="--accent:#34d399"><b class="bc-word" style="font-size:1.05rem">Nuera<span style="color:#34d399">Care</span></b><span class="role">Protection &amp; 90-day warranty membership</span><div class="bar"></div></div>
-            <div class="bc-arch-node" style="--accent:#8b5cf6"><b class="bc-word" style="font-size:1.05rem">Nuera<span style="color:#8b5cf6">Express</span></b><span class="role">Same-day premium fast-lane repair</span><div class="bar"></div></div>
-            <div class="bc-arch-node" style="--accent:#fbbf24"><b class="bc-word" style="font-size:1.05rem">Nuera<span style="color:#fbbf24">Trade</span></b><span class="role">Trade-in &amp; certified refurbished</span><div class="bar"></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Typography -->
-      <section class="bc-slide" id="type">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">03 / Typography</span>
-          <h2>Inter does everything</h2>
-          <p class="sub">A single self-hosted variable family — light for display, bold for the wordmark and CTAs. Confident negative tracking on headlines; tabular numerals for prices.</p>
-        </div>
-        <div class="bc-grid bc-g2">
-          <div class="bc-card bc-reveal">
-            <div style="font-weight:800;font-size:clamp(3rem,9vw,5rem);letter-spacing:-.05em;line-height:1">Aa</div>
-            <p style="margin-top:10px">Inter — variable, weights 300 / 400 / 500 / 700 / 800.</p>
-          </div>
-          <div class="bc-card bc-reveal">
-            <div style="font-weight:300;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1">Always cheaper.</div>
-            <div style="font-weight:500;margin-top:14px;color:#cdd6e8">Screen · Battery · Back glass · Charge port</div>
-            <div style="font-weight:800;margin-top:14px;font-variant-numeric:tabular-nums;font-size:1.7rem;letter-spacing:-.02em">$129 · $189 · $249</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Colour -->
-      <section class="bc-slide" id="color">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">04 / Colour</span>
-          <h2>Neon on ink</h2>
-          <p class="sub">A disciplined dark palette: a near-black canvas, two brand accents and an action green. Tap a field to copy its hex. Full HEX / RGB / CMYK lives in the <a href="/brand#palette" style="color:var(--cyan)">Brand Book</a>.</p>
-        </div>
-        <div class="bc-colorfields bc-reveal">
-          <button class="bc-field dark" type="button" data-copy="#07070c" style="background:#07070c" aria-label="Copy Ink #07070c"><b>Ink</b> <code>#07070c</code></button>
-          <button class="bc-field" type="button" data-copy="#8b5cf6" style="background:#8b5cf6" aria-label="Copy Purple #8b5cf6"><b style="color:#0a0414">Purple</b> <code style="color:#0a0414;opacity:1">#8b5cf6</code></button>
-          <button class="bc-field" type="button" data-copy="#22d3ee" style="background:#22d3ee" aria-label="Copy Cyan #22d3ee"><b style="color:#06222a">Cyan</b> <code style="color:#06222a">#22d3ee</code></button>
-          <button class="bc-field" type="button" data-copy="#34d399" style="background:#34d399" aria-label="Copy Green #34d399"><b style="color:#06120c">Green</b> <code style="color:#06120c">#34d399</code></button>
-          <button class="bc-field" type="button" data-copy="#fbbf24" style="background:#fbbf24" aria-label="Copy Amber #fbbf24"><b style="color:#241a00">Amber</b> <code style="color:#241a00">#fbbf24</code></button>
-          <button class="bc-field light" type="button" data-copy="#f4f6ff" style="background:#f4f6ff" aria-label="Copy Paper #f4f6ff"><b>Paper</b> <code>#f4f6ff</code></button>
-        </div>
-      </section>
-
-      <!-- Icons & doodles -->
-      <section class="bc-slide" id="icons">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">05 / Icons &amp; doodles</span>
-          <h2>A clean, repair-native icon set</h2>
-          <p class="sub">Feather-style 2px line icons for the system, plus a few playful doodles that give marketing surfaces personality without going cartoonish.</p>
-        </div>
-        <div class="bc-card bc-reveal">
-          <div class="bc-icons">
-            <span class="bc-ico p" title="Screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.4"/><path d="M11 18h2"/></svg></span>
-            <span class="bc-ico" title="Battery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="16" height="9" rx="2"/><path d="M22 11v3"/><path d="M6 12.5h3"/></svg></span>
-            <span class="bc-ico a" title="Back glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.4"/><circle cx="9.5" cy="7" r="1.5"/><circle cx="9.5" cy="11" r="1.5"/></svg></span>
-            <span class="bc-ico g" title="Charge port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0z"/><path d="M12 15.5V22"/></svg></span>
-            <span class="bc-ico g" title="Warranty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <span class="bc-ico" title="Same-day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <span class="bc-ico p" title="Speed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-            <span class="bc-ico" title="Location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-          </div>
-          <div class="bc-doodles">
-            <span class="bc-doodle" title="Spark"><svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span>
-            <span class="bc-doodle" title="Fixed"><svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <span class="bc-doodle" title="Heart"><svg viewBox="0 0 24 24" fill="#22d3ee" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9C1 9 2.5 5.5 6 5.5c2 0 3.2 1.2 4 2.3.8-1.1 2-2.3 4-2.3 3.5 0 5 3.5 3.5 6.5C19 16.4 12 21 12 21z"/></svg></span>
-            <span class="bc-doodle" title="Crack squiggle"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6l-3 5h5l-3 7"/></svg></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Patterns -->
-      <section class="bc-slide" id="patterns">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">06 / Patterns &amp; texture</span>
-          <h2>Atmosphere, not noise</h2>
-          <p class="sub">The aurora glow and a fine film-grain carry depth; a subtle "N" repeat and dot/grid fields give packaging and backgrounds rhythm.</p>
-        </div>
-        <div class="bc-pats bc-reveal">
-          <div class="bc-pat aurora"><span class="pl">Aurora glow</span></div>
-          <div class="bc-pat marks"><span class="pl">"N" repeat</span></div>
-          <div class="bc-pat dots"><span class="pl">Dot field</span></div>
-          <div class="bc-pat grid"><span class="pl">Gradient grid</span></div>
-        </div>
-      </section>
-
-      <!-- Products -->
-      <section class="bc-slide" id="products">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">07 / Product mockups</span>
-          <h2>The system in the wild</h2>
-          <p class="sub">How the identity lands on real touchpoints — the app on a freshly-repaired device, a protective case, and a membership card / ticket / tag for each sub-brand.</p>
-        </div>
-
-        <div class="bc-card bc-reveal" style="margin-bottom:18px">
-          <div class="bc-stage">
-            <div class="bc-phone" role="img" aria-label="Nuera Tech app on a repaired phone">
-              <div class="bc-phone-screen">
-                <div class="bc-ph-line w1"></div>
-                <div class="bc-ph-line w2"></div>
-                <div class="bc-ph-card">
-                  <span class="bc-ph-pill">Save $115</span>
-                  <div class="bc-ph-line" style="width:80%"></div>
-                  <div class="bc-ph-line" style="width:55%"></div>
-                  <div class="bc-ph-btn"></div>
-                </div>
+        <div class="carousel bc-reveal" role="region" aria-roledescription="carousel" aria-label="Nuera Tech brand deck">
+          <p class="carousel-status sr-only" aria-live="polite"></p>
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 10: Logo &amp; palette overview" data-label="Logo &amp; palette overview">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-01-overview.png')"><img src="/assets/showcase/board-01-overview.png" alt="Nuera Tech brand board — primary lockup, sub-brand family and core palette" width="1376" height="768" loading="eager" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 10: Sub-brand family" data-label="Sub-brand family">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-02-subbrands.png')"><img src="/assets/showcase/board-02-subbrands.png" alt="Nuera Tech brand board — NueraCare, NueraExpress and NueraTrade sub-brand family" width="1376" height="768" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 10: Palette &amp; products" data-label="Palette &amp; products">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-03-palette.png')"><img src="/assets/showcase/board-03-palette.png" alt="Nuera Tech brand board — primary lockup, colour palette and product mockups" width="1376" height="768" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 10: Iconography" data-label="Iconography">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-04-icons.png')"><img src="/assets/showcase/board-04-icons.png" alt="Nuera Tech brand board — logo, repair-native iconography and mockups" width="1376" height="768" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 10: Light canvas" data-label="Light canvas">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-05-light.png')"><img src="/assets/showcase/board-05-light.png" alt="Nuera Tech brand board on the light canvas — logo, palette and real-world applications" width="2752" height="1536" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 10: System overview" data-label="System overview">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/board-06-system.png')"><img src="/assets/showcase/board-06-system.png" alt="Nuera Tech brand board — colour, typography, sub-brands, packaging and signage" width="1408" height="768" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 10: Guidelines — overview" data-label="Guidelines — overview">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/spread-01-guidelines.jpg')"><img src="/assets/showcase/spread-01-guidelines.jpg" alt="Nuera Tech brand-guidelines spread — logo, sub-brands, typography and palette" width="1792" height="2240" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 10: Guidelines — system" data-label="Guidelines — system">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/spread-02-guidelines.jpg')"><img src="/assets/showcase/spread-02-guidelines.jpg" alt="Nuera Tech brand-guidelines spread — type, icon system, products and hero" width="1792" height="2240" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="9 of 10: Guidelines — applications" data-label="Guidelines — applications">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/spread-03-guidelines.jpg')"><img src="/assets/showcase/spread-03-guidelines.jpg" alt="Nuera Tech brand-guidelines spread — sub-brands, typography, palette and mockups" width="1792" height="2240" loading="lazy" decoding="async" /></figure>
+              </div>
+              <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="10 of 10: Guidelines — palette &amp; products" data-label="Guidelines — palette &amp; products">
+                <figure class="slide-stage" style="--bg:url('/assets/showcase/spread-04-guidelines.jpg')"><img src="/assets/showcase/spread-04-guidelines.jpg" alt="Nuera Tech brand-guidelines spread — wordmark, palette, iconography and products" width="1792" height="2240" loading="lazy" decoding="async" /></figure>
               </div>
             </div>
-            <div class="bc-case" role="img" aria-label="Branded protective case concept"><span class="lbl">Protective case</span></div>
           </div>
-        </div>
-
-        <div class="bc-grid bc-g3">
-          <div class="bc-mock-card bc-reveal" style="--accent:#34d399" role="img" aria-label="NueraCare membership card concept">
-            <div class="top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="kind">Membership</span></div>
-            <div class="name">Nuera<span>Care</span></div>
-            <div class="meta"><span>Protection plan</span><span>•••• 4666</span></div>
-          </div>
-          <div class="bc-mock-card bc-reveal" style="--accent:#8b5cf6" role="img" aria-label="NueraExpress fast-lane ticket concept">
-            <div class="top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="kind">Fast lane</span></div>
-            <div class="name">Nuera<span>Express</span></div>
-            <div class="meta"><span>Same-day priority</span><span>EXP-208</span></div>
-          </div>
-          <div class="bc-mock-card bc-reveal" style="--accent:#fbbf24" role="img" aria-label="NueraTrade trade-in tag concept">
-            <div class="top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="kind">Trade-in</span></div>
-            <div class="name">Nuera<span>Trade</span></div>
-            <div class="meta"><span>Certified refurb</span><span>$120 credit</span></div>
-          </div>
-        </div>
-        <figure class="bc-slot bc-reveal" data-slot style="margin-top:18px">
-          <img src="/assets/concepts/product-card.svg" alt="NueraCare membership card concept render" />
-          <div class="bc-slot-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-            <span class="bc-slot-label">Drop a real product render</span>
-            <span class="bc-slot-hint">App screen, case or membership card — nothing loads until a source is added.</span>
-          </div>
-        </figure>
-      </section>
-
-      <!-- Packaging -->
-      <section class="bc-slide" id="packaging">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">08 / Packaging</span>
-          <h2>The hand-back moment</h2>
-          <p class="sub">Repaired devices leave in branded packaging — a small premium that reinforces trust and makes the fix feel like an unboxing.</p>
-        </div>
-        <div class="bc-grid bc-g2">
-          <div class="bc-box bc-reveal" role="img" aria-label="Repair-return box concept">
-            <div class="lid"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="lid-word">Nuera <span class="t">Tech</span></span></div>
-            <p class="b-body"><b>Repair-return box.</b> Soft-touch matte ink with a gradient lid band. Inside: a thank-you card, the 90-day warranty, and a NueraCare invite.</p>
-          </div>
-          <div class="bc-pouch bc-reveal" role="img" aria-label="Device pouch concept">
-            <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <p style="margin:0;font-weight:700">Microfibre device pouch</p>
-            <p style="margin:0;color:var(--muted);font-size:.86rem">Tonal "N" repeat, drawstring — protects the screen on the way home.</p>
-          </div>
-        </div>
-        <figure class="bc-slot bc-reveal" data-slot style="margin-top:18px">
-          <img src="/assets/concepts/packaging-box.svg" alt="Repair-return box concept render" />
-          <div class="bc-slot-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-            <span class="bc-slot-label">Drop a real packaging render</span>
-            <span class="bc-slot-hint">Repair-return box or device pouch — nothing loads until a source is added.</span>
-          </div>
-        </figure>
-      </section>
-
-      <!-- Signage -->
-      <section class="bc-slide" id="signage">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">09 / Storefront &amp; signage</span>
-          <h2>Findable after dark</h2>
-          <p class="sub">A glowing exterior sign and a simple window decal — the mark and wordmark do the work; the gradient becomes light.</p>
-        </div>
-        <div class="bc-grid bc-g2">
-          <div class="bc-sign bc-reveal" role="img" aria-label="Illuminated storefront sign concept">
-            <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <div class="sign-word">Nuera <span class="t">Tech</span></div>
-            <div class="sign-sub">Phone Repair · Guelph</div>
-          </div>
-          <div class="bc-decal bc-reveal" role="img" aria-label="Window decal concept">
-            <div class="row"><span style="font-weight:700;color:#fff">Walk-ins welcome</span><span>Same-day</span></div>
-            <div class="row"><span>Mon–Fri</span><span>10–7</span></div>
-            <div class="row"><span>Sat</span><span>11–5</span></div>
-            <div class="row"><span>Book ahead</span><span style="color:var(--green-lt);font-weight:700">WhatsApp</span></div>
-          </div>
-        </div>
-        <figure class="bc-slot bc-reveal" data-slot style="margin-top:18px">
-          <img src="/assets/concepts/signage-window.svg" alt="Storefront signage concept render" />
-          <div class="bc-slot-ph">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-            <span class="bc-slot-label">Drop a real storefront / signage photo</span>
-            <span class="bc-slot-hint">Illuminated exterior sign or window decal — nothing loads until a source is added.</span>
-          </div>
-        </figure>
-      </section>
-
-      <!-- Photography -->
-      <section class="bc-slide" id="photography">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">10 / Photography direction</span>
-          <h2>How it should be shot</h2>
-          <p class="sub">Art direction for real photography to come — rendered here as colour/lighting treatments, not final images.</p>
-        </div>
-        <div class="bc-grid bc-g2">
-          <div class="bc-photo hero bc-reveal">
-            <div class="art" aria-hidden="true"></div>
-            <span class="tag">Hero — product</span>
-            <div class="dir"><h3>Rim-lit device on ink</h3><p>A single repaired phone, three-quarter angle, catching a purple→cyan rim light against a near-black background. Crisp, premium, minimal props.</p></div>
-          </div>
-          <div class="bc-photo bench bc-reveal">
-            <div class="art" aria-hidden="true"></div>
-            <span class="tag">Lifestyle — interior</span>
-            <div class="dir"><h3>The repair bench</h3><p>Warm, clean workspace: brushed-metal tools, soft neon glow, a technician's hands mid-repair. Honest and human — never sterile or stocky.</p></div>
-          </div>
-        </div>
-        <div class="bc-grid bc-g2 bc-reveal" style="margin-top:18px">
-          <figure class="bc-slot" data-slot>
-            <div class="bc-slot-ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-              <span class="bc-slot-label">Drop the hero product shot</span>
-              <span class="bc-slot-hint">Rim-lit device on ink, three-quarter angle.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-hero" aria-label="Copy image prompt for the hero shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
-            </div>
-            <pre id="p-photo-hero">Product photograph for Nuera Tech: a single freshly-repaired smartphone, three-quarter angle, catching a purple→cyan rim light against a near-black background. Crisp, premium, minimal props, soft reflection. Portrait 4:5.</pre>
-          </figure>
-          <figure class="bc-slot" data-slot>
-            <div class="bc-slot-ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-              <span class="bc-slot-label">Drop the repair-bench shot</span>
-              <span class="bc-slot-hint">Warm, clean workspace; hands mid-repair under soft neon.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-bench" aria-label="Copy image prompt for the bench shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
-            </div>
-            <pre id="p-photo-bench">Lifestyle photograph for Nuera Tech: a clean, warm repair bench, brushed-metal tools, soft purple/cyan neon glow, a technician's hands mid-repair. Honest and human, not sterile or stocky. Landscape 3:2.</pre>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Voice -->
-      <section class="bc-slide" id="voice">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">11 / Voice &amp; taglines</span>
-          <h2>Say it straight</h2>
-          <p class="sub">Direct, confident, no jargon. Lead with the benefit; prove it with transparency.</p>
-        </div>
-        <div class="bc-voice bc-reveal">
-          <p class="bc-quote">"Phone repair that's always cheaper."</p>
-          <p class="bc-quote">"Speed, trust &amp; honest pricing."</p>
-          <p class="bc-quote">"Walk in, get fixed, save."</p>
-          <div class="bc-voice-principles">
-            <span class="bc-adj p">Plain-spoken</span>
-            <span class="bc-adj c">Transparent</span>
-            <span class="bc-adj g">Reassuring</span>
-            <span class="bc-adj">Local &amp; warm</span>
+          <button class="carousel-arrow carousel-prev btn-glow" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="carousel-arrow carousel-next btn-glow" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="carousel-toggle btn-glow" type="button" aria-pressed="false" aria-label="Play slideshow" title="Play slideshow">
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="carousel-dots" role="group" aria-label="Choose slide">
+            <button type="button" aria-label="Go to slide 1" aria-current="true"></button>
+            <button type="button" aria-label="Go to slide 2" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 3" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 4" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 5" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 6" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 7" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 8" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 9" aria-current="false"></button>
+            <button type="button" aria-label="Go to slide 10" aria-current="false"></button>
           </div>
         </div>
       </section>
 
-      <!-- Direction (current → proposed) -->
-      <section class="bc-slide" id="direction">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">12 / Direction</span>
-          <h2>The mark, brought to life</h2>
-          <p class="sub">The badge used to be a clean geometric "N". It now ships as the <strong>pulse "N"</strong> — drawn from the concepts the team liked: the same purple→cyan gradient DNA, but a single continuous stroke that doubles as a heartbeat / ECG trace. "We bring your device back to life." This is the live mark across the site, the favicon, and the app icons.</p>
-        </div>
-
-        <div class="bc-dir-grid bc-grid bc-g2 bc-reveal">
-          <div class="bc-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
-            <span class="bc-tag">Before</span>
-            <svg class="brand-mark bc-dir-mark" aria-hidden="true"><use href="#nuera-mark-legacy"/></svg>
-            <h3>Geometric "N"</h3>
-            <p>The mark we shipped before — a confident but static angular monogram in the purple→cyan gradient on an ink tile.</p>
-          </div>
-          <div class="bc-card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
-            <span class="bc-tag">Now live</span>
-            <svg class="brand-mark bc-dir-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <h3>Pulse "N"</h3>
-            <p>One unbroken neon stroke that reads as both the "N" and a heartbeat — warmer and more energetic, still unmistakably Nuera. Legible right down to the 16px favicon.</p>
-          </div>
-        </div>
-
-        <h3 style="margin:var(--space-6) 0 0;font-size:1.06rem;letter-spacing:-.01em">Concepts we liked</h3>
-        <p class="sub" style="margin:6px 0 0">The frames that shaped the now-live pulse mark — a neon single-stroke "N" and a heartbeat lockup. Each carries a copy-ready prompt for generating a polished raster render.</p>
-        <div class="bc-grid bc-g2 bc-reveal" style="margin-top:var(--space-3)">
-          <figure class="bc-slot" data-slot>
-            <img src="/assets/concepts/concept-monoline.svg" alt="Realized pulse-N mark rendered as a neon stroke over a phone" />
-            <div class="bc-slot-ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-              <span class="bc-slot-label">Pulse "N" — the live app-icon mark</span>
-              <span class="bc-slot-hint">Single gradient neon-tube stroke over a phone silhouette on black.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-concept-monoline" aria-label="Copy image prompt for the monoline concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
-            </div>
-            <pre id="p-concept-monoline">App-icon logo for "Nuera Tech", a premium phone-repair brand. A single continuous neon-tube stroke forming a stylised letter "N" (with a subtle hook), glowing white-to-purple, centred over a minimal phone outline. Pure black background, soft realistic neon glow and reflection, rounded-square app-icon framing, a small AI sparkle accent. Clean, modern, high-end. No text.</pre>
-          </figure>
-          <figure class="bc-slot" data-slot>
-            <img src="/assets/concepts/concept-pulse.svg" alt="Pulse-line lockup concept render" />
-            <div class="bc-slot-ph">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-              <span class="bc-slot-label">Pulse-line lockup — wordmark</span>
-              <span class="bc-slot-hint">Heartbeat/ECG line through a phone outline in the purple→cyan gradient, with the wordmark.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-concept-pulse" aria-label="Copy image prompt for the pulse-line concept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
-            </div>
-            <pre id="p-concept-pulse">Logo lockup for "NUERA TECH — Mobile Phone Repair &amp; Sales". A thin phone outline with a heartbeat / ECG pulse line running horizontally through it, drawn in a purple-to-cyan gradient (#8b5cf6 to #22d3ee). Bold "NUERA TECH" wordmark beneath, "TECH" in the cyan gradient, a small uppercase descriptor line, a subtle AI sparkle. Near-black background, premium, modern, crisp. Accurate spelling.</pre>
-          </figure>
-        </div>
-
-        <h3 style="margin:var(--space-6) 0 0;font-size:1.06rem;letter-spacing:-.01em">The identity in light &amp; dark</h3>
-        <p class="sub" style="margin:6px 0 0">The product now ships both themes — it follows the OS, with a persistent toggle. The mark and wordmark hold up on either canvas; the accents darken on light to stay legible.</p>
-        <div class="bc-theme-tiles bc-reveal">
-          <div class="bc-theme-tile dark">
-            <span class="lbl">Dark · Ink #07070c</span>
-            <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <span class="tw">Nuera <span class="t">Tech</span></span>
-          </div>
-          <div class="bc-theme-tile light">
-            <span class="lbl">Light · Off-white #f6f7fb</span>
-            <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-            <span class="tw">Nuera <span class="t">Tech</span></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Appendix -->
-      <section class="bc-slide" id="appendix">
-        <div class="bc-slide-head bc-reveal">
-          <span class="bc-num">13 / Appendix</span>
-          <h2>Generate the hero board</h2>
-          <p class="sub">This page renders the system in code. To produce a polished 16:9 hero image of the board, paste the prompt below into your image generator of choice.</p>
-        </div>
-
-        <div class="bc-prompt bc-reveal">
-          <div class="bc-prompt-head">
-            <span class="t">image-prompt · nuera-tech.txt</span>
-            <button class="bc-copybtn" type="button" id="copy-prompt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              Copy prompt
-            </button>
-          </div>
-          <pre id="prompt-text">Create a single premium editorial brand guideline and concept board for a real consumer tech-repair brand named Nuera Tech and its sub-brand family NueraCare, NueraExpress and NueraTrade.
-
-Format: 16:9 landscape brand presentation board.
-
-Brand feel: premium, trustworthy, modern, fast, approachable — a well-funded consumer startup. Dark, neon-on-ink aesthetic; vibrant but not gaming.
-
-Audience: University of Guelph students, busy professionals and local Guelph residents who need fast, honest, affordable phone & tablet repair.
-
-Visual identity: refined dark palette of ink black #07070c, brand purple #8b5cf6, brand cyan #22d3ee, action green #34d399, near-white #f4f6ff text and an amber #fbbf24 accent. Signature purple→cyan gradient. Include labeled colour swatches; keep all text minimal, clean and readable.
-
-Design system to show:
-- Main logo for Nuera Tech (gradient "N" mark + wordmark, "Tech" in cyan)
-- Secondary lockups for NueraCare (green), NueraExpress (purple), NueraTrade (amber)
-- Typography pairing: Inter (variable) for both the logo and supporting text
-- Colour palette
-- Simple line icons + playful doodles inspired by phone repair (screen, battery, charge port, spark, shield)
-- Subtle aurora + film-grain patterns
-- Product mockups: a repaired phone showing the app, a protective case, a NueraCare membership card, a NueraExpress same-day fast-lane ticket
-- Packaging mockup: a branded repair-return box / device pouch
-- Storefront signage: a glowing "Nuera Tech — Guelph" exterior sign + a window decal
-- Interior / lifestyle mood: a clean, warm repair bench under soft neon glow
-- Product photography-style hero: a device catching purple→cyan rim light on ink
-
-Layout: clean modular sections, generous whitespace, rounded cards, premium editorial styling, consistent hierarchy, polished grid — not a messy collage.
-
-Text to include:
-Nuera Tech
-NueraCare · NueraExpress · NueraTrade
-Phone repair that's always cheaper.
-Speed, trust & honest pricing.
-
-Avoid: clutter, tiny unreadable text, misspelled brand names, too many random words, cheap Canva styling, overly cartoonish design, generic visuals, messy mockups, distorted packaging, or extra fake logos.</pre>
-        </div>
-
-        <div class="bc-disclaimer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-          <p><b>First-round concept — not final artwork.</b> The mockups, signage and lifestyle frames here are directional concepts rendered in CSS/SVG, not production photography or final logos. The <b>Direction</b> slide's "pulse N" is a concept exploration of the mark, not final art; the image slots accept real renders — drop in a source and the frame reveals it (nothing loads until you do). <b>NueraCare, NueraExpress and NueraTrade</b> are concept sub-brand names for exploration. Production-ready, trademarkable assets are to be created by the designer; colours, logo DNA and Inter type reflect the live Nuera Tech identity. Clear any names for trademark availability before use.</p>
+      <!-- ========== CLOSING CTA (organism) ========== -->
+      <section class="nt-cta" aria-labelledby="cta-h">
+        <div class="nt-cta-inner bc-reveal">
+          <h2 id="cta-h">Phone repair, <span class="grad-text">leveled up.</span></h2>
+          <p class="lead-muted">Same-day repairs in Guelph — speed, trust &amp; honest pricing.</p>
+          <a class="btn btn-wa btn-glow" href="https://wa.me/12269784666" target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.768-.967z"/></svg>
+            <span>Book on WhatsApp</span>
+          </a>
         </div>
       </section>
 
@@ -1229,8 +926,8 @@ Avoid: clutter, tiny unreadable text, misspelled brand names, too many random wo
         <h3 class="foot-h">Brand</h3>
         <a href="/brand-concept">Brand Concept board</a>
         <a href="/brand">Brand Book</a>
-        <a href="#logo-system">Logo system</a>
-        <a href="#appendix">Appendix</a>
+        <a href="#sub-brands">Sub-brands</a>
+        <a href="#showcase">The deck</a>
       </nav>
       <div class="foot-col foot-links">
         <h3 class="foot-h">Nuera Tech</h3>
