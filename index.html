@@ -229,6 +229,9 @@
     :root[data-theme="light"] .rt-chip.backglass{color:#b45309}
     :root[data-theme="light"] .rt-chip.chargeport{color:#0a7d54}
     :root[data-theme="light"] .card-view{color:#6d28d9}
+    /* Light premium (shadcn/Raycast): cards get a soft rest drop-shadow so elevation reads on the
+       off-white canvas instead of looking flat; the 1px token border stays crisp. */
+    :root[data-theme="light"] :is(.card,.feature,.step,.review,.visit-card,.spot-card){box-shadow:var(--shadow-1)}
     :root[data-theme="light"] .rgroup-ic.battery{color:#0e7490}
     :root[data-theme="light"] .rgroup-ic.backglass{color:#b45309}
     :root[data-theme="light"] .rgroup-ic.chargeport{color:#0a7d54}
@@ -301,7 +304,7 @@
     .btn svg{width:20px;height:20px;flex:none}
     .btn:active{transform:scale(.97)} /* immediate press feedback, independent of hover */
     .btn-primary{color:var(--color-on-accent);background:var(--grad-accent);box-shadow:var(--glow-accent)}
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--glow-accent-strong)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--glow-accent-strong),0 0 26px -6px rgba(34,211,238,.45)}
     .btn-secondary{color:var(--color-text-primary);background:var(--color-surface-3);border:1px solid var(--color-border-strong)}
     .btn-secondary:hover{transform:translateY(-2px);background:rgba(255,255,255,.14);border-color:rgba(139,92,246,.5)}
     .btn-wa{color:var(--color-on-success);background:var(--grad-wa)}
@@ -401,6 +404,17 @@
     .hero.reveal .stat{opacity:0;transform:translateY(14px)}
     .hero.reveal.in .stat{opacity:1;transform:none;transition:opacity .5s var(--ease-entrance),transform .5s var(--ease-entrance);transition-delay:calc(var(--i,0)*80ms)}
     @media (prefers-reduced-motion:reduce){.hero.reveal .stat,.hero.reveal.in .stat{opacity:1;transform:none;transition:none}}
+    /* Premium on-load entrance (Stripe): the hero stops block-fading; its children rise in sequence
+       when the reveal observer marks it .in (fires on load since the hero is in view). */
+    .hero.reveal{opacity:1;transform:none}
+    .hero.reveal :is(.hero-trust,h1,.lead,.hero-actions,.wa-cue){opacity:0;transform:translateY(16px)}
+    .hero.reveal.in :is(.hero-trust,h1,.lead,.hero-actions,.wa-cue){opacity:1;transform:none;transition:opacity .55s var(--ease-entrance),transform .55s var(--ease-entrance)}
+    .hero.reveal.in .hero-trust{transition-delay:.02s}
+    .hero.reveal.in h1{transition-delay:.09s}
+    .hero.reveal.in .lead{transition-delay:.16s}
+    .hero.reveal.in .hero-actions{transition-delay:.23s}
+    .hero.reveal.in .wa-cue{transition-delay:.30s}
+    @media (prefers-reduced-motion:reduce){.hero.reveal :is(.hero-trust,h1,.lead,.hero-actions,.wa-cue){opacity:1;transform:none;transition:none}}
 
     /* Savings spotlight */
     /* margin-inline must stay auto so this .wrap container centres like the other sections (was `0`, which left-pinned it) */
