@@ -143,8 +143,8 @@
       radial-gradient(35% 35% at 30% 30%,rgba(124,58,237,.1),transparent 60%),
       radial-gradient(35% 35% at 70% 60%,rgba(14,116,144,.08),transparent 60%)}
     :root[data-theme="light"] .grain{opacity:.02}
-    :root[data-theme="light"] :is(.hnav a,footer a){color:var(--color-text-secondary)}
-    :root[data-theme="light"] :is(.hnav a:hover,footer a:hover){color:var(--color-text-primary)}
+    :root[data-theme="light"] :is(.hnav a,.mobile-nav a,footer a){color:var(--color-text-secondary)}
+    :root[data-theme="light"] :is(.hnav a:hover,.mobile-nav a:hover,footer a:hover){color:var(--color-text-primary)}
     :root[data-theme="light"] .hnav a:hover{background:var(--panel-2)}
     :root[data-theme="light"] .hnav a[aria-current=page]{color:#fff}
     /* concept-board components */
@@ -201,6 +201,9 @@
     :root[data-theme="light"] .bc-disclaimer p{color:var(--color-text-secondary)}
     :root[data-theme="light"] .bc-disclaimer b{color:var(--color-text-primary)}
     :root[data-theme="light"] .bc-word span[style*="22d3ee"]{color:#0e7490 !important}
+    :root[data-theme="light"] .bc-word span[style*="34d399"]{color:#066b43 !important} /* NueraCare green → AA on light */
+    :root[data-theme="light"] .bc-word span[style*="8b5cf6"]{color:#6d28d9 !important} /* NueraExpress purple → AA on light */
+    :root[data-theme="light"] .bc-word span[style*="fbbf24"]{color:#92400e !important} /* NueraTrade amber → AA on light (panel-2 needs amber-800) */
     :root[data-theme="light"] .bc-slot-label{color:var(--color-text-secondary)}
     :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
 

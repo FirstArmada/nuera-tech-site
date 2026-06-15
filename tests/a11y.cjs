@@ -47,25 +47,32 @@ function startServer() {
 
 // Audited pages × both themes. The brand-concept board ships deliberately-white tiles whose text
 // contrast must hold on the dark AND light canvas, so the gate audits both themes.
-// NOTE: brand.html (the Brand Book) is intentionally excluded — it embeds a live, JS-driven
-// contrast-checker demo whose whole job is to render arbitrary pass/fail colour pairs, so an
-// automated color-contrast sweep there produces expected "failures". Audit it by hand instead.
+// brand.html (the Brand Book) is audited too — but with its live contrast-checker DEMO (.bb-contrast)
+// excluded, since that widget renders arbitrary pass/fail colour pairs by design (a blanket sweep over
+// it produces expected "failures"). Everything else on the Brand Book is held to the same gate.
 const ROUTES = ['/', '/brand-concept.html'];
 const THEMES = ['dark', 'light'];
 
-// Resting pages × both themes, plus interactive end-states worth auditing on their own. The device
-// sheet is a native <dialog aria-modal> opened with showModal(); auditing it OPEN proves the modal
-// content is clean AND that the natively-inert background never trips aria-hidden-focus (the site
-// uses the top-layer for inertness — it never sets aria-hidden on the page, so that rule can't fire).
+const DEMO_EXCLUDE = [['.bb-contrast']]; // the Brand Book's live contrast-checker widget (see note above)
+// Resting pages × both themes, plus interactive end-states the resting DOM can't reach:
+//  • the device sheet — a native <dialog aria-modal> opened with showModal(); auditing it OPEN proves
+//    the modal is clean AND that the natively-inert background never trips aria-hidden-focus (the site
+//    uses the top layer for inertness — it never sets aria-hidden on the page, so that rule can't fire).
+//  • the mobile nav popovers — display:none until toggled, so only a real click at a mobile viewport
+//    surfaces their contrast (light is where low-contrast text bit).
+const MOBILE = { width: 390, height: 780 };
 const SCENARIOS = [
   ...ROUTES.flatMap((route) => THEMES.map((theme) => ({ route, theme, label: `${route} · ${theme}` }))),
+  ...THEMES.map((theme) => ({ route: '/brand.html', theme, exclude: DEMO_EXCLUDE, label: `/brand.html · ${theme}` })),
   ...THEMES.map((theme) => ({ route: '/', theme, openModal: true, label: `/ (device modal open) · ${theme}` })),
+  { route: '/brand.html', theme: 'light', navOpen: true, viewport: MOBILE, exclude: DEMO_EXCLUDE, label: '/brand.html (nav open) · light' },
+  { route: '/brand-concept.html', theme: 'light', navOpen: true, viewport: MOBILE, label: '/brand-concept.html (nav open) · light' },
 ];
 
-async function auditPage(browser, { route, theme, openModal }) {
+async function auditPage(browser, { route, theme, openModal, navOpen, exclude, viewport }) {
   // reducedMotion so the site's CSS snaps reveal sections to their settled opacity:1 state —
   // the audit must judge the resting page, never a transient reveal-fade frame.
-  const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: viewport || { width: 1366, height: 900 }, reducedMotion: 'reduce' });
   // Set the persisted theme before any script runs so theme.js boots straight into it.
   await page.addInitScript((t) => { try { localStorage.setItem('nuera-theme', t); } catch (_) {} }, theme);
   await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'domcontentloaded' });
@@ -88,15 +95,21 @@ async function auditPage(browser, { route, theme, openModal }) {
     await page.waitForSelector('#detail[open]', { timeout: 5000 });
     await page.waitForTimeout(150); // dialog body renders synchronously; let it settle
   }
+  if (navOpen) {
+    // The hamburger popover is display:none until toggled and only appears at mobile widths.
+    await page.click('#nav-toggle');
+    await page.waitForSelector('#mobile-nav:not([hidden])', { timeout: 5000 });
+    await page.waitForTimeout(120);
+  }
   await page.addScriptTag({ content: axe.source });
-  const results = await page.evaluate(async () =>
-    await window.axe.run(document, {
+  const results = await page.evaluate(async (ex) =>
+    await window.axe.run(ex ? { exclude: ex } : document, {
       runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
       // label-content-name-mismatch maps to WCAG 2.1 A (2.5.3 Label in Name) but axe ships it
       // tagged 'experimental', so the tag filter alone leaves it disabled. Opt in explicitly so
       // this gate covers the full WCAG 2.1 A/AA surface STYLEGUIDE.md promises.
       rules: { 'label-content-name-mismatch': { enabled: true } },
-    }));
+    }), exclude || null);
   await page.close();
   return results;
 }

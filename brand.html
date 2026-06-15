@@ -121,7 +121,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490;
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#031e15;--color-on-danger:#fff;--color-on-warning:#3a2a00;
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -148,10 +148,11 @@
     :root[data-theme="light"] .grain{opacity:.02}
     :root[data-theme="light"] .btn-secondary:hover{background:rgba(15,18,40,.1)}
     :root[data-theme="light"] .btn-ghost:hover{background:rgba(15,18,40,.08)}
-    :root[data-theme="light"] :is(.hnav a,footer a){color:var(--color-text-secondary)}
-    :root[data-theme="light"] :is(.hnav a:hover,footer a:hover){color:var(--color-text-primary)}
+    :root[data-theme="light"] :is(.hnav a,.mobile-nav a,footer a){color:var(--color-text-secondary)}
+    :root[data-theme="light"] :is(.hnav a:hover,.mobile-nav a:hover,footer a:hover){color:var(--color-text-primary)}
     :root[data-theme="light"] .hnav a:hover{background:var(--panel-2)}
     :root[data-theme="light"] .hnav a[aria-current=page]{color:#fff}
+    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
     /* brand-book components: pale gray text → ink */
     :root[data-theme="light"] :is(.bb-lead,.bb-callout p,.bb-list li,.bb-brief-item p,.bb-codebar code,.bb-variant .cap,.bb-dl a,.bb-tag,.bb-badge,.bb-chipbtn,.bb-subnav a){color:var(--color-text-secondary)}
     :root[data-theme="light"] :is(.bb-lead strong,.bb-callout b,.bb-brief-item .hl){color:var(--color-text-primary)}
@@ -549,7 +550,7 @@
           <h3>Brand &amp; accent</h3>
           <p class="bb-group-sub">The identity. Purple leads; cyan is the co-accent and gradient endpoint.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#8b5cf6" aria-label="Copy Brand Purple, hex #8b5cf6">
+            <button class="bb-swatch" type="button" data-copy="#8b5cf6">
               <span class="bb-swatch-chip" style="--c:#8b5cf6"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Brand Purple</span><code class="bb-swatch-token">--color-accent</code>
@@ -557,7 +558,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#c4b5fd" aria-label="Copy Purple Light, hex #c4b5fd">
+            <button class="bb-swatch" type="button" data-copy="#c4b5fd">
               <span class="bb-swatch-chip" style="--c:#c4b5fd"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Purple Light</span><code class="bb-swatch-token">--color-accent-soft</code>
@@ -565,7 +566,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#22d3ee" aria-label="Copy Brand Cyan, hex #22d3ee">
+            <button class="bb-swatch" type="button" data-copy="#22d3ee">
               <span class="bb-swatch-chip" style="--c:#22d3ee"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Brand Cyan</span><code class="bb-swatch-token">--color-accent-2</code>
@@ -580,7 +581,7 @@
           <h3>Action &amp; status</h3>
           <p class="bb-group-sub">Functional only — booking, savings, categories and errors. Never decorative.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#34d399" aria-label="Copy Action Green, hex #34d399">
+            <button class="bb-swatch" type="button" data-copy="#34d399">
               <span class="bb-swatch-chip" style="--c:#34d399"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Action Green</span><code class="bb-swatch-token">--color-success</code>
@@ -588,7 +589,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#6ee7b7" aria-label="Copy Green Light, hex #6ee7b7">
+            <button class="bb-swatch" type="button" data-copy="#6ee7b7">
               <span class="bb-swatch-chip" style="--c:#6ee7b7"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Green Light</span><code class="bb-swatch-token">--c-green-300</code>
@@ -596,7 +597,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#fbbf24" aria-label="Copy Amber, hex #fbbf24">
+            <button class="bb-swatch" type="button" data-copy="#fbbf24">
               <span class="bb-swatch-chip" style="--c:#fbbf24"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Amber</span><code class="bb-swatch-token">--color-warning</code>
@@ -604,7 +605,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#ef4444" aria-label="Copy Danger Red, hex #ef4444">
+            <button class="bb-swatch" type="button" data-copy="#ef4444">
               <span class="bb-swatch-chip" style="--c:#ef4444"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Danger Red</span><code class="bb-swatch-token">--color-danger</code>
@@ -619,7 +620,7 @@
           <h3>Ink &amp; backgrounds</h3>
           <p class="bb-group-sub">The canvas the logo and UI sit on. All near-black.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#07070c" aria-label="Copy Ink 900, hex #07070c">
+            <button class="bb-swatch" type="button" data-copy="#07070c">
               <span class="bb-swatch-chip" style="--c:#07070c"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Ink 900 · page</span><code class="bb-swatch-token">--color-bg</code>
@@ -627,7 +628,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#0c0d16" aria-label="Copy Ink 800, hex #0c0d16">
+            <button class="bb-swatch" type="button" data-copy="#0c0d16">
               <span class="bb-swatch-chip" style="--c:#0c0d16"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Ink 800 · raised</span><code class="bb-swatch-token">--color-bg-raised</code>
@@ -635,7 +636,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#0f0d18" aria-label="Copy Logo Badge, hex #0f0d18">
+            <button class="bb-swatch" type="button" data-copy="#0f0d18">
               <span class="bb-swatch-chip" style="--c:#0f0d18"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Logo Badge</span><code class="bb-swatch-token">mark background</code>
@@ -650,7 +651,7 @@
           <h3>Neutrals &amp; text</h3>
           <p class="bb-group-sub">Type and structural surfaces. The trust-neutral slate carries credibility cues.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#f4f6ff" aria-label="Copy Text Primary, hex #f4f6ff">
+            <button class="bb-swatch" type="button" data-copy="#f4f6ff">
               <span class="bb-swatch-chip" style="--c:#f4f6ff"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Primary</span><code class="bb-swatch-token">--color-text-primary</code>
@@ -658,7 +659,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#9fa9bd" aria-label="Copy Text Secondary, hex #9fa9bd">
+            <button class="bb-swatch" type="button" data-copy="#9fa9bd">
               <span class="bb-swatch-chip" style="--c:#9fa9bd"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Secondary</span><code class="bb-swatch-token">--color-text-secondary</code>
@@ -666,7 +667,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#8794ab" aria-label="Copy Text Tertiary, hex #8794ab">
+            <button class="bb-swatch" type="button" data-copy="#8794ab">
               <span class="bb-swatch-chip" style="--c:#8794ab"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Tertiary</span><code class="bb-swatch-token">--color-text-tertiary</code>
@@ -674,7 +675,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#636f88" aria-label="Copy Trust Neutral, hex #636f88">
+            <button class="bb-swatch" type="button" data-copy="#636f88">
               <span class="bb-swatch-chip" style="--c:#636f88"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Trust Neutral</span><code class="bb-swatch-token">--c-trust-500</code>
