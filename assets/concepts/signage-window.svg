@@ -47,10 +47,13 @@
   <g filter="url(#s-neon)">
     <g transform="translate(258 196)">
       <rect width="80" height="80" rx="20" fill="#0f0d18"/>
-      <g transform="translate(20 20)">
-        <path d="M12 28V12L28 28V12" fill="none" stroke="url(#s-n)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="28" cy="12" r="2.4" fill="#22d3ee"/>
-      </g>
+      <svg x="0" y="0" width="80" height="80" viewBox="0 0 40 40">
+        <path d="M9 11H13.5V30H9Z" fill="url(#s-n)"/>
+        <path d="M26.5 11H31V30H26.5Z" fill="url(#s-n)"/>
+        <path d="M9 11H13.5L31 30H26.5Z" fill="url(#s-n)"/>
+        <path d="M13.5 11L31 30L26.5 30Z" fill="#ffffff" fill-opacity=".15"/>
+        <path d="M9 11L13.5 11L26.5 30Z" fill="#05010f" fill-opacity=".18"/>
+      </svg>
     </g>
     <text x="356" y="258" font-family="Inter,Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#f4f6ff">Nuera<tspan fill="#22d3ee">Tech</tspan></text>
   </g>

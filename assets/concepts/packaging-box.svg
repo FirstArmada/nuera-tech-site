@@ -43,10 +43,12 @@
   <!-- N mark + wordmark on lid band -->
   <g transform="translate(300 248) skewY(-8)">
     <rect width="54" height="54" rx="13" fill="#0f0d18"/>
-    <g transform="translate(7 7)">
-      <path d="M12 28V12L28 28V12" fill="none" stroke="#f4f6ff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="28" cy="12" r="2.4" fill="#22d3ee"/>
-    </g>
+    <svg x="0" y="0" width="54" height="54" viewBox="0 0 40 40">
+      <path d="M9 11H13.5V30H9Z" fill="#f4f6ff"/>
+      <path d="M26.5 11H31V30H26.5Z" fill="#f4f6ff"/>
+      <path d="M9 11H13.5L31 30H26.5Z" fill="#f4f6ff" fill-opacity=".9"/>
+      <path d="M13.5 11L31 30L26.5 30Z" fill="#f4f6ff" fill-opacity=".55"/>
+    </svg>
     <text x="70" y="40" font-family="Inter,Helvetica,Arial,sans-serif" font-size="40" font-weight="800" fill="#07070c">Nuera<tspan fill="#0e4f5c">Tech</tspan></text>
   </g>
   <!-- front face seam + subtle highlight -->
