@@ -1165,12 +1165,21 @@ function initShareQuote() {
   const fb = $('#share-feedback');
   if (!btn) return;
   let fbT;
+  const originalHTML = btn.innerHTML;
   const flash = (msg) => {
     if (!fb) return;
     fb.textContent = msg;
     fb.classList.add('show');
     clearTimeout(fbT);
-    fbT = setTimeout(() => fb.classList.remove('show'), 2400);
+    fbT = setTimeout(() => {
+      fb.classList.remove('show');
+      if (btn.style.color) {
+        btn.innerHTML = originalHTML;
+        btn.style.color = '';
+        btn.style.borderColor = '';
+        btn.style.background = '';
+      }
+    }, 2400);
   };
   btn.addEventListener('click', async () => {
     const text = quoteText();
@@ -1180,7 +1189,14 @@ function initShareQuote() {
       try { await navigator.share({ title: `Nuera Tech — ${state.openModel} repair quote`, text }); return; }
       catch (err) { if (err && err.name === 'AbortError') return; } // user dismissed → fall through to copy
     }
-    try { await navigator.clipboard.writeText(text); flash('Copied to clipboard'); }
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.innerHTML = `${CHECK_SVG}<span class="share-label">Copied!</span>`;
+      btn.style.color = 'var(--green-lt)';
+      btn.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+      btn.style.background = 'rgba(52, 211, 153, 0.1)';
+      flash('Copied to clipboard');
+    }
     catch { flash('Press ⌘/Ctrl+C to copy'); }
   });
 }
