@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-label="Concept render: a single freshly-repaired phone in three-quarter view, catching a purple-to-cyan rim light against a near-black background">
+  <defs>
+    <radialGradient id="ph-bg" cx="60%" cy="38%" r="82%">
+      <stop offset="0" stop-color="#16131f"/><stop offset="1" stop-color="#06060b"/>
+    </radialGradient>
+    <radialGradient id="ph-amb" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".26"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ph-amb2" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".2"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ph-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26252f"/><stop offset=".5" stop-color="#141420"/><stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <linearGradient id="ph-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1733"/><stop offset=".55" stop-color="#0c0d18"/><stop offset="1" stop-color="#0a0a12"/>
+    </linearGradient>
+    <linearGradient id="ph-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="ph-n" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="ph-spec" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ph-refl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".2"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ph-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="ph-soft" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1200" height="440" fill="url(#ph-bg)"/>
+  <ellipse cx="700" cy="190" rx="440" ry="210" fill="url(#ph-amb)"/>
+  <ellipse cx="430" cy="320" rx="320" ry="180" fill="url(#ph-amb2)"/>
+  <g transform="rotate(-13 600 230)">
+    <!-- soft floor shadow -->
+    <ellipse cx="612" cy="416" rx="150" ry="20" fill="#000" opacity=".55" filter="url(#ph-soft)"/>
+    <!-- faint reflection beneath the device -->
+    <rect x="474" y="416" width="252" height="120" rx="40" fill="url(#ph-refl)" opacity=".5"/>
+    <!-- device body -->
+    <rect x="474" y="44" width="252" height="372" rx="40" fill="url(#ph-body)" stroke="#2d2d3b" stroke-width="1.2"/>
+    <!-- screen -->
+    <rect x="490" y="60" width="220" height="340" rx="28" fill="url(#ph-screen)"/>
+    <!-- notch -->
+    <rect x="565" y="72" width="70" height="15" rx="7.5" fill="#04050a"/>
+    <!-- glowing pulse-N mark on screen -->
+    <g filter="url(#ph-glow)" transform="translate(540 182) scale(3)">
+      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#ph-n)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
+    </g>
+    <!-- subtle app "heartbeat" line -->
+    <rect x="540" y="330" width="120" height="9" rx="4.5" fill="url(#ph-n)" opacity=".85"/>
+    <rect x="540" y="350" width="78" height="9" rx="4.5" fill="#fff" opacity=".09"/>
+    <!-- diagonal screen sheen -->
+    <polygon points="490,60 600,60 470,400 490,400" fill="url(#ph-spec)" opacity=".5"/>
+    <!-- purple to cyan rim light catching the right edge -->
+    <path d="M722 96 V368" stroke="url(#ph-rim)" stroke-width="6" stroke-linecap="round" filter="url(#ph-glow)" opacity=".95"/>
+    <path d="M690 52 q34 0 34 40" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" filter="url(#ph-glow)" opacity=".7"/>
+  </g>
+</svg>
