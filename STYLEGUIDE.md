@@ -17,12 +17,23 @@ code instead of hard-coding values.
 ## Scope & architecture
 
 The site is intentionally **build-less**: no framework, bundler, or `node_modules`.
-**All CSS lives in one inline `<style>` block in [`index.html`](./index.html)**
+**`index.html` and `brand.html` keep their CSS in one inline `<style>` block**
 (the `:root` token block comes first, then base elements, then primitives, then
-sections). It stays inline on purpose — zero render-blocking, and it satisfies the
-strict CSP (`style-src 'self' 'unsafe-inline'`). Add new global styles/tokens to
-that block; do not introduce an external stylesheet without revisiting the
-performance/CSP trade-off.
+sections). Inline = zero render-blocking, and it satisfies the strict CSP
+(`style-src 'self' 'unsafe-inline'`). Add new global styles/tokens to that block.
+
+**Atomic-Design layer (`/assets/css/`).** The premium cross-page primitives live in one
+shared, same-origin stylesheet — [`assets/css/nuera-atoms.css`](./assets/css/nuera-atoms.css) —
+linked on all three pages (`style-src 'self'` allows same-origin sheets). It defines the
+**Atoms** that carry the "wow" layer once: the contrast-flip utilities (`.on-bright`,
+`.chip-dark`), the Linear-style `.btn-glow`, the pulse-"N" heartbeat (`@keyframes nuera-pulse`
+/ `.logo-pulse`), the `--glow-brand` elevation, and the staggered-reveal helper. It only *adds*
+atoms, never overrides a page's token block. **`brand-concept.html` is the reference Atomic
+page:** its styles are externalized to [`assets/css/brand-concept.css`](./assets/css/brand-concept.css)
+(organized **Atoms → Molecules → Organisms**), and it composes Organisms from
+[`assets/js/carousel.js`](./assets/js/carousel.js) (the image-carousel) on top of the shared atoms.
+Showcase imagery is optimized to WebP (+ JPEG fallback) via
+[`tools/optimize-showcase.cjs`](./tools/optimize-showcase.cjs) and served, not precached.
 
 All JS is self-hosted under `/assets/js`; there are **no third-party application scripts** and
 the production site loads only `'self'` JS (mirrored in `vercel.json` + `_headers`). The CSP
@@ -340,7 +351,9 @@ section changes; the token swaps here preserve their values.
   reduced-motion). Section/feature layout (`.hero`, `.stats`, `.spotlight`,
   `.finder`, `.cta`, `footer`, `dialog`/`.sheet`, `.rgroup` internals) is owned by
   the section layer — adopt these tokens/classes there.
-- **CSS stays inline** in `index.html` (CSP + no render-blocking).
+- **CSS stays inline** in `index.html` / `brand.html` token blocks; the shared **Atoms**
+  layer and the `brand-concept` page live in `/assets/css/` (same-origin, CSP-safe) following
+  the **Atoms → Molecules → Organisms** split. Reuse the shared atoms; don't re-declare them.
 
 ## Verification
 

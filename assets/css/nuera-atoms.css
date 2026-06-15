@@ -1,0 +1,64 @@
+/* ============================================================================
+   Nuera Tech — design-system ATOMS (shared, build-less, CSP-safe stylesheet)
+   ----------------------------------------------------------------------------
+   The site is intentionally build-less; this is the one shared external
+   stylesheet that carries the cross-page Atomic-Design primitives so the
+   premium "wow" layer (glow, heartbeat, contrast-flip) is defined ONCE and
+   linked site-wide (index.html, brand.html, brand-concept.html).
+
+   It only ADDS atoms — it never overrides the existing per-page token blocks,
+   so it is safe to link on top of the current inline CSS. All motion is gated
+   by the existing global `prefers-reduced-motion` block on each page.
+   ============================================================================ */
+
+/* ---------- ATOMS: brand primitives + signature glow ---------- */
+:root{
+  --brand-ink:#07070c;
+  --brand-purple:#8b5cf6;
+  --brand-cyan:#22d3ee;
+  --brand-green:#34d399;
+  --brand-amber:#fbbf24;
+  --brand-near-white:#f4f6ff;
+  /* Linear-style purple→cyan elevation glow (dark canvas). */
+  --glow-brand:0 18px 48px -14px rgba(139,92,246,.55), 0 10px 30px -16px rgba(34,211,238,.42);
+}
+:root[data-theme="light"]{
+  /* Softer, tighter glow so light mode reads premium (shadcn/Raycast), never washed-out. */
+  --glow-brand:0 16px 40px -16px rgba(124,58,237,.30), 0 10px 28px -16px rgba(14,116,144,.24);
+}
+
+/* ---------- ATOMS: contrast-flip utilities (Tailwind dynamic-contrast logic) ---------- */
+/* A container painted in a bright brand colour flips its text to Ink so it always clears AA. */
+.on-bright{color:var(--brand-ink)}
+:root[data-theme="light"] .on-bright{color:var(--brand-ink)}
+/* Dark "ink island" chip — stays dark on EITHER canvas so a bright accent reads as text at AA. */
+.chip-dark{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--brand-ink);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius-pill,99px);
+  color:var(--brand-near-white);
+}
+
+/* ---------- ATOMS: button glow (Linear hover) ---------- */
+.btn-glow{transition:transform var(--dur-base,250ms) var(--ease-out,cubic-bezier(.4,0,.2,1)),box-shadow var(--dur-base,250ms) var(--ease-out,cubic-bezier(.4,0,.2,1)),background var(--dur-base,250ms) var(--ease-out,cubic-bezier(.4,0,.2,1)),border-color var(--dur-base,250ms) var(--ease-out,cubic-bezier(.4,0,.2,1))}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:var(--glow-brand)}
+.btn-glow:active{transform:scale(.97)}
+
+/* ---------- ATOMS: pulse-"N" heartbeat (Linear) ---------- */
+/* Gentle scale + purple→cyan glow breathing on the live mark. Settled by reduced-motion. */
+@keyframes nuera-pulse{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 6px 16px rgba(139,92,246,.28))}
+  50%{transform:scale(1.05);filter:drop-shadow(0 12px 32px rgba(34,211,238,.5))}
+}
+.logo-pulse{animation:nuera-pulse 2.6s ease-in-out infinite;transform-origin:50% 50%;will-change:transform,filter}
+
+/* ---------- ATOMS: staggered entrance helper (Stripe) ---------- */
+/* Rides the existing per-page reveal engines (.reveal / .bc-reveal) — set inline --i per item. */
+.reveal.in,.bc-reveal.in{transition-delay:calc(var(--i,0) * 70ms)}
+
+@media (prefers-reduced-motion:reduce){
+  .logo-pulse{animation:none}
+  .btn-glow:hover{transform:none}
+  .reveal.in,.bc-reveal.in{transition-delay:0ms}
+}

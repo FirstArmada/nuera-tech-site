@@ -4,7 +4,7 @@
  * (immutable). pricing-data.json uses stale-while-revalidate: still fetched at runtime,
  * just served fast from cache then refreshed in the background (Rule 1 intact).
  */
-const VERSION = 'nuera-v10';
+const VERSION = 'nuera-v11';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -22,6 +22,9 @@ const PRECACHE = [
   '/assets/js/chat.js',
   '/assets/js/brand.js',
   '/assets/js/brand-concept.js',
+  '/assets/js/carousel.js',
+  '/assets/css/nuera-atoms.css',
+  '/assets/css/brand-concept.css',
   '/assets/fonts/inter-var-latin.woff2',
   '/assets/icons/favicon.svg',
   '/assets/icons/favicon-32.png',
@@ -72,6 +75,13 @@ self.addEventListener('fetch', (e) => {
   // against the network-first index.html — that hybrid runs a previous deploy's JS against this
   // deploy's HTML + CSS. /assets/js is served max-age=0,must-revalidate so this stays cheap.
   if (url.pathname.startsWith('/assets/js/')) {
+    e.respondWith(networkFirst(e));
+    return;
+  }
+
+  // Page CSS (external stylesheets): network-first for the same reason as JS — a deploy's CSS
+  // must match its freshly-fetched HTML, never a previous deploy's styles.
+  if (url.pathname.startsWith('/assets/css/')) {
     e.respondWith(networkFirst(e));
     return;
   }

@@ -1,0 +1,82 @@
+[
+  {
+    "base": "board-01-overview",
+    "width": 1376,
+    "height": 768,
+    "before": 1405882,
+    "webp": 61050,
+    "jpg": 104882
+  },
+  {
+    "base": "board-02-subbrands",
+    "width": 1376,
+    "height": 768,
+    "before": 1533035,
+    "webp": 55204,
+    "jpg": 95544
+  },
+  {
+    "base": "board-03-palette",
+    "width": 1376,
+    "height": 768,
+    "before": 1538961,
+    "webp": 62288,
+    "jpg": 102665
+  },
+  {
+    "base": "board-04-icons",
+    "width": 1376,
+    "height": 768,
+    "before": 1558197,
+    "webp": 64118,
+    "jpg": 104387
+  },
+  {
+    "base": "board-05-light",
+    "width": 1600,
+    "height": 893,
+    "before": 5572387,
+    "webp": 75154,
+    "jpg": 128231
+  },
+  {
+    "base": "board-06-system",
+    "width": 1408,
+    "height": 768,
+    "before": 1501185,
+    "webp": 60314,
+    "jpg": 103450
+  },
+  {
+    "base": "spread-01-guidelines",
+    "width": 1600,
+    "height": 2000,
+    "before": 317655,
+    "webp": 114790,
+    "jpg": 179914
+  },
+  {
+    "base": "spread-02-guidelines",
+    "width": 1600,
+    "height": 2000,
+    "before": 302498,
+    "webp": 94374,
+    "jpg": 172099
+  },
+  {
+    "base": "spread-03-guidelines",
+    "width": 1600,
+    "height": 2000,
+    "before": 366479,
+    "webp": 80190,
+    "jpg": 165145
+  },
+  {
+    "base": "spread-04-guidelines",
+    "width": 1600,
+    "height": 2000,
+    "before": 278563,
+    "webp": 83578,
+    "jpg": 158663
+  }
+]
