@@ -320,6 +320,10 @@
     .brand{display:flex;align-items:center;gap:.5em;text-decoration:none;color:var(--text);font-size:clamp(1.18rem,1rem + 1vw,1.4rem);line-height:1;flex:none}
     .brand-sprite{position:absolute;width:0;height:0;overflow:hidden}
     .brand-mark{height:1.6em;width:1.6em;flex:none;display:block}
+    /* Pulse-N heartbeat: a subtle, continuous purple→cyan glow breathing on the header mark
+       (reinforces the "back to life" pulse). Neutralised by the global reduced-motion net below. */
+    @keyframes nuera-pulse{0%,100%{filter:drop-shadow(0 0 1px rgba(139,92,246,.25))}50%{filter:drop-shadow(0 0 8px rgba(34,211,238,.5))}}
+    .header .brand-mark{animation:nuera-pulse 3s ease-in-out infinite}
     .brand-name{font-weight:700;letter-spacing:var(--track-tight);white-space:nowrap}
     .brand-name .t{color:var(--cyan)}
     .header .btn{padding:var(--space-2) var(--space-3);min-height:44px;font-size:.92rem}
