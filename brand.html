@@ -6,7 +6,7 @@
   <title>Nuera Tech — Brand Book</title>
   <meta name="description" content="The Nuera Tech brand book: the live colour palette (HEX / RGB / CMYK), usage rules, an interactive contrast checker and a logo-designer colour brief — extracted straight from the product's design tokens." />
   <meta name="theme-color" content="#07070c" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <!-- Theme bootstrap: BLOCKING + same-origin (CSP is script-src 'self'); sets <html data-theme> before first paint. -->
   <script src="/assets/js/theme.js"></script>
   <meta name="robots" content="index,follow" />
@@ -121,7 +121,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490;
-      --color-on-accent:#fff;--color-on-success:#04231a;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -164,7 +164,6 @@
     :root[data-theme="light"] :is(.bb-chipbtn[aria-checked=true],.bb-dl a:hover){color:var(--color-text-primary)}
     :root[data-theme="light"] .bb-badge.pass{color:#0a7d54}
     :root[data-theme="light"] .bb-badge.fail{color:#b91c1c}
-    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
     :root[data-theme="light"] .bb-pairs .ok{color:#0a7d54}
     :root[data-theme="light"] .bb-pairs .pair .dot{box-shadow:inset 0 0 0 1px rgba(15,18,40,.18)}
     :root[data-theme="light"] .bb-swatch-chip{box-shadow:inset 0 0 0 1px rgba(15,18,40,.08)}
@@ -442,26 +441,18 @@
         <stop offset="1" stop-color="#22d3ee"/>
       </linearGradient>
     </defs>
-    <!-- CANONICAL nuera-mark — folded purple->cyan ribbon "N". Keep IDENTICAL in
-         index.html / brand.html / brand-concept.html and tools/gen-icons.cjs. -->
+    <!-- Pulse "N": one stroke that reads as both the letter N and a heartbeat. -->
     <symbol id="nuera-mark" viewBox="0 0 40 40">
       <rect width="40" height="40" rx="11" fill="#0f0d18"/>
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-      <path d="M9 11H13.5V30H9Z" fill="url(#nueraMarkGrad)"/>
-      <path d="M26.5 11H31V30H26.5Z" fill="url(#nueraMarkGrad)"/>
-      <path d="M9 11H13.5L31 30H26.5Z" fill="url(#nueraMarkGrad)"/>
-      <path d="M13.5 11L31 30L26.5 30Z" fill="#ffffff" fill-opacity=".15"/>
-      <path d="M9 11L13.5 11L26.5 30Z" fill="#05010f" fill-opacity=".18"/>
+      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#nueraMarkGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
     </symbol>
-    <!-- single-colour mark: inherits currentColor, no badge fill — fold kept via fill-opacity for mono lockups -->
+    <!-- single-colour mark: inherits currentColor, no badge fill — used for the mono/grayscale lockups -->
     <symbol id="nuera-mark-flat" viewBox="0 0 40 40">
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-opacity=".32"/>
-      <g fill="currentColor">
-        <path d="M9 11H13.5V30H9Z"/>
-        <path d="M26.5 11H31V30H26.5Z"/>
-        <path d="M9 11H13.5L31 30H26.5Z" fill-opacity=".9"/>
-        <path d="M13.5 11L31 30L26.5 30Z" fill-opacity=".5"/>
-      </g>
+      <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29" cy="12" r="2.4" fill="currentColor"/>
     </symbol>
   </svg>
   <div class="aurora" aria-hidden="true"></div>

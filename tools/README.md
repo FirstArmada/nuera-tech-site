@@ -11,12 +11,12 @@ NODE_PATH="$(npm root -g)" node tools/gen-icons.cjs
 Regenerates every raster icon in `assets/icons/` from the SVG sources:
 
 - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png` — scaled from `assets/icons/icon.svg`.
-- `favicon-16.png`, `favicon-32.png` — a simplified ribbon-"N" silhouette inlined in `flatBadge()`.
+- `favicon-16.png`, `favicon-32.png` — the pulse-"N" stroke + node inlined in `flatBadge()`.
 - `og-image.png` (1200×630) — the social card, inlined in `ogImage()`.
 
 **Keeping the mark in sync:** the canonical mark is the `#nuera-mark` symbol, duplicated
 in `index.html`, `brand.html` and `brand-concept.html`, plus `assets/icons/icon.svg`.
-`flatBadge()` and `ogImage()` inline their own copy of the ribbon-"N" path — update them
+`flatBadge()` and `ogImage()` inline their own copy of the pulse-"N" path — update them
 here whenever the canonical mark changes.
 
 ## shot.cjs

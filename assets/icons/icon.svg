@@ -1,24 +1,24 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nuera Tech">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="stroke" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4b5fd"/>
+      <stop offset="0.45" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
     <radialGradient id="bg" cx="0.5" cy="0.36" r="0.85">
       <stop stop-color="#16131f"/>
       <stop offset="1" stop-color="#07070c"/>
     </radialGradient>
     <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feGaussianBlur stdDeviation="12" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <rect width="512" height="512" rx="116" fill="url(#bg)"/>
   <rect x="6" y="6" width="500" height="500" rx="112" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
-  <!-- Ribbon "N" monogram: a folded purple->cyan ribbon "N" (gradient flows top-left light purple
-       to bottom-right cyan), with a lit fold + shadow fold giving the 3D origami crease. -->
+  <!-- Pulse "N": one continuous stroke = the letter N + a heartbeat / ECG trace -->
   <g filter="url(#glow)">
-    <path d="M115.2 140.8H172.8V384H115.2Z" fill="url(#g)"/>
-    <path d="M339.2 140.8H396.8V384H339.2Z" fill="url(#g)"/>
-    <path d="M115.2 140.8H172.8L396.8 384H339.2Z" fill="url(#g)"/>
-    <path d="M172.8 140.8L396.8 384L339.2 384Z" fill="#ffffff" fill-opacity=".15"/>
-    <path d="M115.2 140.8L172.8 140.8L339.2 384Z" fill="#05010f" fill-opacity=".18"/>
+    <path d="M140.8 358.4V153.6L230.4 236.8L256 198.4L281.6 281.6L371.2 358.4V153.6" fill="none" stroke="url(#stroke)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="371.2" cy="153.6" r="30" fill="#22d3ee"/>
   </g>
 </svg>

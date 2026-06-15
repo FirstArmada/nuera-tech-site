@@ -2,7 +2,7 @@
 // Playwright Chromium. Run from anywhere:  NODE_PATH="$(npm root -g)" node tools/gen-icons.cjs
 //
 // Source of truth for the mark is assets/icons/icon.svg (scaled for apple-touch / 192 / 512 /
-// maskable). The tiny favicons and the OG card INLINE their own copy of the ribbon-"N" path below —
+// maskable). The tiny favicons and the OG card INLINE their own copy of the pulse-"N" path below —
 // if the canonical mark changes (see the sprite in index.html / brand.html / brand-concept.html),
 // update flatBadge() and ogImage() here too.
 const fs = require('fs');
@@ -17,17 +17,16 @@ const scaledIcon = (px) => iconSvg.replace('width="512" height="512"', `width="$
 
 const GRADS = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>`;
 
-// Tiny favicon: simplified ribbon-"N" silhouette (single fill, no fold overlays) for crispness at 16/32px.
+// Tiny favicon: the pulse-"N" stroke + cyan node (matches the sprite/icon.svg) for crispness at 16/32px.
 const flatBadge = (px) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 40 40" fill="none">
   <defs>${GRADS}</defs>
   <rect width="40" height="40" rx="11" fill="#0f0d18"/>
   <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
-  <path d="M9 11H13.5V30H9Z" fill="url(#g)"/>
-  <path d="M26.5 11H31V30H26.5Z" fill="url(#g)"/>
-  <path d="M9 11H13.5L31 30H26.5Z" fill="url(#g)"/>
+  <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
 </svg>`;
 
-// 1200x630 social card: dark bg + glow blobs, the ribbon-"N" badge, wordmark, headline, subline.
+// 1200x630 social card: dark bg + glow blobs, the pulse-"N" badge, wordmark, headline, subline.
 const ogImage = () => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     ${GRADS}
@@ -44,11 +43,8 @@ const ogImage = () => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" heig
       <rect width="40" height="40" rx="11" fill="#0f0d18"/>
       <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#fff" stroke-opacity=".1"/>
       <g filter="url(#og-glow)">
-        <path d="M9 11H13.5V30H9Z" fill="url(#g)"/>
-        <path d="M26.5 11H31V30H26.5Z" fill="url(#g)"/>
-        <path d="M9 11H13.5L31 30H26.5Z" fill="url(#g)"/>
-        <path d="M13.5 11L31 30L26.5 30Z" fill="#ffffff" fill-opacity=".15"/>
-        <path d="M9 11L13.5 11L26.5 30Z" fill="#05010f" fill-opacity=".18"/>
+        <path d="M11 28V12L18 18.5L20 15.5L22 22L29 28V12" fill="none" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="29" cy="12" r="2.4" fill="#22d3ee"/>
       </g>
     </svg>
     <text x="120" y="64" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="52" letter-spacing="-1" fill="#f4f6ff">Nuera <tspan fill="#22d3ee">Tech</tspan></text>
