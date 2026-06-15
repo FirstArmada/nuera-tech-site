@@ -45,45 +45,101 @@ function startServer() {
   return new Promise((rs, rj) => { server.once('error', rj); server.listen(PORT, '127.0.0.1', () => rs(server)); });
 }
 
+// Audited pages × both themes. The brand-concept board ships deliberately-white tiles whose text
+// contrast must hold on the dark AND light canvas, so the gate audits both themes.
+// brand.html (the Brand Book) is audited too — but with its live contrast-checker DEMO (.bb-contrast)
+// excluded, since that widget renders arbitrary pass/fail colour pairs by design (a blanket sweep over
+// it produces expected "failures"). Everything else on the Brand Book is held to the same gate.
+const ROUTES = ['/', '/brand-concept.html'];
+const THEMES = ['dark', 'light'];
+
+const DEMO_EXCLUDE = [['.bb-contrast']]; // the Brand Book's live contrast-checker widget (see note above)
+// Resting pages × both themes, plus interactive end-states the resting DOM can't reach:
+//  • the device sheet — a native <dialog aria-modal> opened with showModal(); auditing it OPEN proves
+//    the modal is clean AND that the natively-inert background never trips aria-hidden-focus (the site
+//    uses the top layer for inertness — it never sets aria-hidden on the page, so that rule can't fire).
+//  • the mobile nav popovers — display:none until toggled, so only a real click at a mobile viewport
+//    surfaces their contrast (light is where low-contrast text bit).
+const MOBILE = { width: 390, height: 780 };
+const SCENARIOS = [
+  ...ROUTES.flatMap((route) => THEMES.map((theme) => ({ route, theme, label: `${route} · ${theme}` }))),
+  ...THEMES.map((theme) => ({ route: '/brand.html', theme, exclude: DEMO_EXCLUDE, label: `/brand.html · ${theme}` })),
+  ...THEMES.map((theme) => ({ route: '/', theme, openModal: true, label: `/ (device modal open) · ${theme}` })),
+  { route: '/brand.html', theme: 'light', navOpen: true, viewport: MOBILE, exclude: DEMO_EXCLUDE, label: '/brand.html (nav open) · light' },
+  { route: '/brand-concept.html', theme: 'light', navOpen: true, viewport: MOBILE, label: '/brand-concept.html (nav open) · light' },
+];
+
+async function auditPage(browser, { route, theme, openModal, navOpen, exclude, viewport }) {
+  // reducedMotion so the site's CSS snaps reveal sections to their settled opacity:1 state —
+  // the audit must judge the resting page, never a transient reveal-fade frame.
+  const page = await browser.newPage({ viewport: viewport || { width: 1366, height: 900 }, reducedMotion: 'reduce' });
+  // Set the persisted theme before any script runs so theme.js boots straight into it.
+  await page.addInitScript((t) => { try { localStorage.setItem('nuera-theme', t); } catch (_) {} }, theme);
+  await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'domcontentloaded' });
+  if (route === '/') await page.waitForSelector('#grid .card', { timeout: 15000 }); // homepage runtime render
+  await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+  // Force every deferred/animated region into its fully-rendered, settled state before auditing.
+  // Without this the audit is BOTH non-deterministic AND incomplete: content-visibility:auto skips
+  // off-screen sections so axe never evaluates them, and the reveal opacity fade can be sampled
+  // mid-transition (a bright accent flattens toward the dark bg → a false "color-contrast" failure).
+  // Rendering everything settled scans the whole page reliably — this is the accessible end-state
+  // every user reaches, and it leaves the colours under test unchanged.
+  await page.addStyleTag({ content:
+    '*,*::before,*::after{content-visibility:visible !important}'
+    + '.reveal,.bc-reveal{opacity:1 !important;transform:none !important}' });
+  await page.waitForTimeout(120); // let layout settle after un-deferring content-visibility
+  if (openModal) {
+    // Open the device sheet exactly as a user does — click the first device card — then wait for the
+    // native dialog to enter the top layer before auditing its settled open state.
+    await page.click('#grid .card');
+    await page.waitForSelector('#detail[open]', { timeout: 5000 });
+    await page.waitForTimeout(150); // dialog body renders synchronously; let it settle
+  }
+  if (navOpen) {
+    // The hamburger popover is display:none until toggled and only appears at mobile widths.
+    await page.click('#nav-toggle');
+    await page.waitForSelector('#mobile-nav:not([hidden])', { timeout: 5000 });
+    await page.waitForTimeout(120);
+  }
+  await page.addScriptTag({ content: axe.source });
+  const results = await page.evaluate(async (ex) =>
+    await window.axe.run(ex ? { exclude: ex } : document, {
+      runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+      // label-content-name-mismatch maps to WCAG 2.1 A (2.5.3 Label in Name) but axe ships it
+      // tagged 'experimental', so the tag filter alone leaves it disabled. Opt in explicitly so
+      // this gate covers the full WCAG 2.1 A/AA surface STYLEGUIDE.md promises.
+      rules: { 'label-content-name-mismatch': { enabled: true } },
+    }), exclude || null);
+  await page.close();
+  return results;
+}
+
 (async () => {
   const server = await startServer();
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
+  let totalViolations = 0, totalPasses = 0;
   try {
-    // reducedMotion so the site's CSS snaps .reveal sections to their settled opacity:1 state —
-    // the audit must judge the resting page, never a transient reveal-fade frame.
-    const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
-    await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('#grid .card', { timeout: 15000 }); // wait for the runtime render
-    // Force every deferred/animated region into its fully-rendered, settled state before auditing.
-    // Without this the audit is BOTH non-deterministic AND incomplete: content-visibility:auto skips
-    // off-screen sections (#why/#how/.cta/#faq/footer) so axe never evaluates them, and the .reveal
-    // opacity fade can be sampled mid-transition (a bright accent flattens toward the dark bg → a
-    // false "color-contrast" failure). Rendering everything settled scans the whole page reliably —
-    // this is the accessible end-state every user reaches, and it leaves the colours under test
-    // unchanged (content-visibility/opacity affect rendering + timing, not contrast).
-    await page.addStyleTag({ content:
-      '*,*::before,*::after{content-visibility:visible !important}'
-      + '.reveal{opacity:1 !important;transform:none !important}' });
-    await page.waitForTimeout(120); // let layout settle after un-deferring content-visibility
-    await page.addScriptTag({ content: axe.source });
-    const results = await page.evaluate(async () =>
-      await window.axe.run(document, {
-        runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
-        // label-content-name-mismatch maps to WCAG 2.1 A (2.5.3 Label in Name) but axe ships it
-        // tagged 'experimental', so the tag filter alone leaves it disabled. Opt in explicitly so
-        // this gate covers the full WCAG 2.1 A/AA surface STYLEGUIDE.md promises.
-        rules: { 'label-content-name-mismatch': { enabled: true } },
-      }));
-    const v = results.violations || [];
-    if (v.length) {
-      console.error(`axe-core: ${v.length} WCAG 2.1 A/AA violation(s)`);
-      for (const x of v) {
-        console.error(`  [${x.impact}] ${x.id} — ${x.help}`);
-        for (const n of x.nodes) console.error(`      ${n.target.join(' ')}`);
+    for (const scenario of SCENARIOS) {
+      const label = scenario.label;
+      const results = await auditPage(browser, scenario);
+      const v = results.violations || [];
+      totalPasses += results.passes.length;
+      if (v.length) {
+        totalViolations += v.length;
+        console.error(`✗ ${label}: ${v.length} WCAG 2.1 A/AA violation(s)`);
+        for (const x of v) {
+          console.error(`    [${x.impact}] ${x.id} — ${x.help}`);
+          for (const n of x.nodes) console.error(`        ${n.target.join(' ')}`);
+        }
+      } else {
+        console.log(`✓ ${label}: 0 violations · ${results.passes.length} checks passed`);
       }
+    }
+    if (totalViolations) {
+      console.error(`\naxe-core: ${totalViolations} total WCAG 2.1 A/AA violation(s) across ${SCENARIOS.length} scenarios`);
       process.exitCode = 1;
     } else {
-      console.log(`axe-core: 0 violations (WCAG 2.1 A/AA) · ${results.passes.length} checks passed`);
+      console.log(`\naxe-core: 0 violations (WCAG 2.1 A/AA) across ${SCENARIOS.length} scenarios · ${totalPasses} checks passed`);
     }
   } finally {
     await browser.close().catch(() => {});

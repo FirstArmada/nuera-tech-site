@@ -118,7 +118,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490;
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#031e15;--color-on-danger:#fff;--color-on-warning:#3a2a00;
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -143,8 +143,8 @@
       radial-gradient(35% 35% at 30% 30%,rgba(124,58,237,.1),transparent 60%),
       radial-gradient(35% 35% at 70% 60%,rgba(14,116,144,.08),transparent 60%)}
     :root[data-theme="light"] .grain{opacity:.02}
-    :root[data-theme="light"] :is(.hnav a,footer a){color:var(--color-text-secondary)}
-    :root[data-theme="light"] :is(.hnav a:hover,footer a:hover){color:var(--color-text-primary)}
+    :root[data-theme="light"] :is(.hnav a,.mobile-nav a,footer a){color:var(--color-text-secondary)}
+    :root[data-theme="light"] :is(.hnav a:hover,.mobile-nav a:hover,footer a:hover){color:var(--color-text-primary)}
     :root[data-theme="light"] .hnav a:hover{background:var(--panel-2)}
     :root[data-theme="light"] .hnav a[aria-current=page]{color:#fff}
     /* concept-board components */
@@ -197,6 +197,15 @@
     :root[data-theme="light"] .bc-photo .tag{background:rgba(246,247,251,.72);color:var(--color-text-primary)}
     :root[data-theme="light"] .bc-photo .dir{background:linear-gradient(0deg,rgba(246,247,251,.95),rgba(246,247,251,.5) 60%,transparent)}
     :root[data-theme="light"] .bc-photo .dir p{color:var(--color-text-secondary)}
+    :root[data-theme="light"] .bc-adj.g{color:#066b43}
+    :root[data-theme="light"] .bc-disclaimer p{color:var(--color-text-secondary)}
+    :root[data-theme="light"] .bc-disclaimer b{color:var(--color-text-primary)}
+    :root[data-theme="light"] .bc-word span[style*="22d3ee"]{color:#0e7490 !important}
+    :root[data-theme="light"] .bc-word span[style*="34d399"]{color:#066b43 !important} /* NueraCare green → AA on light */
+    :root[data-theme="light"] .bc-word span[style*="8b5cf6"]{color:#6d28d9 !important} /* NueraExpress purple → AA on light */
+    :root[data-theme="light"] .bc-word span[style*="fbbf24"]{color:#92400e !important} /* NueraTrade amber → AA on light (panel-2 needs amber-800) */
+    :root[data-theme="light"] .bc-slot-label{color:var(--color-text-secondary)}
+    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
 
     *,*::before,*::after{box-sizing:border-box}
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -296,6 +305,93 @@
     .bc-cover .grad-text{display:inline-block;line-height:1.18;padding-bottom:.08em;filter:drop-shadow(0 3px 30px rgba(139,92,246,.4))}
     .bc-cover p{font-size:var(--fs-lead);color:#d7deee;max-width:56ch;margin:0 auto var(--space-5)}
     .bc-cover-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .bc-board-wrap{padding:clamp(16px,3vw,34px) 0 clamp(24px,4vw,46px)}
+    .bc-board-head{display:flex;flex-direction:column;gap:10px;margin:0 0 var(--space-4);max-width:66ch}
+    .bc-board-head h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:var(--fw-display);letter-spacing:-.04em;line-height:1.03;margin:0}
+    .bc-board-head h1 .grad-text{filter:drop-shadow(0 3px 26px rgba(139,92,246,.35))}
+    .bc-board-head p{margin:0;color:var(--muted);font-size:var(--fs-lead);max-width:62ch;line-height:1.55}
+    .bc-board{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(116px,1fr);
+      grid-template-areas:
+        "logo  logo  subbr prod1"
+        "pal   pal   kit   prod1"
+        "pal   pal   kit   rail"
+        "store decal card  rail"
+        "inter inter card  prod2";}
+    .bc-tile{position:relative;overflow:hidden;min-width:0;border:1px solid var(--border);border-radius:var(--radius-24);
+      background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:var(--shadow-1);
+      padding:clamp(14px,1.5vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .bc-tile--flush{padding:0;justify-content:flex-start}
+    .bc-tile--white{background:#f4f6ff;border-color:rgba(13,15,30,.14);color:#0e1222}
+    .bc-tile--purple{background:linear-gradient(150deg,#3a2c7e,#1c1444);border-color:rgba(196,181,253,.24);color:#fff}
+    .bc-t-logo{grid-area:logo}.bc-t-subbr{grid-area:subbr}.bc-t-prod1{grid-area:prod1}
+    .bc-t-pal{grid-area:pal}.bc-t-kit{grid-area:kit}.bc-t-rail{grid-area:rail}
+    .bc-t-card{grid-area:card}.bc-t-store{grid-area:store}.bc-t-decal{grid-area:decal}
+    .bc-t-inter{grid-area:inter}.bc-t-prod2{grid-area:prod2}
+    /* media-tile art fills */
+    .bc-tile--shot1{background:radial-gradient(80% 60% at 70% 28%,rgba(34,211,238,.5),transparent 60%),radial-gradient(70% 70% at 25% 82%,rgba(139,92,246,.55),transparent 60%),linear-gradient(150deg,#101019,#07070c)}
+    .bc-tile--shot2{background:radial-gradient(75% 60% at 30% 24%,rgba(139,92,246,.52),transparent 60%),radial-gradient(70% 70% at 82% 82%,rgba(34,211,238,.46),transparent 60%),linear-gradient(150deg,#0e0c18,#07070c)}
+    .bc-tile--bench{background:radial-gradient(90% 60% at 50% 0,rgba(139,92,246,.3),transparent 55%),linear-gradient(180deg,#14110c,#0a0a0c)}
+    .bc-tile--store{background:radial-gradient(60% 95% at 50% 130%,rgba(139,92,246,.34),transparent 70%),linear-gradient(180deg,#0a0b13,#070709)}
+    .bc-tile .t-tag{position:absolute;top:12px;left:12px;z-index:2;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#dbe3f4;background:rgba(7,7,12,.6);border:1px solid var(--border-2);padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+    .bc-tile .t-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px;font-weight:800;letter-spacing:-.01em;color:#fff;background:linear-gradient(0deg,rgba(7,7,12,.94),rgba(7,7,12,.4) 70%,transparent)}
+    .bc-tile .t-cap .t{color:var(--cyan)}
+    .bc-tile .t-cap small{display:block;font-weight:600;font-size:.72rem;color:#c2cad9;margin-top:3px}
+    /* primary lockup tile */
+    .bc-board-lockup{display:flex;align-items:center;gap:12px}
+    .bc-board-lockup .brand-mark{height:46px;width:46px;flex:none}
+    .bc-board-lockup .w{font-weight:800;font-size:clamp(1.4rem,2.2vw,1.9rem);letter-spacing:-.03em;color:#f4f6ff}
+    .bc-board-lockup .w .t{color:var(--cyan)}
+    .bc-board-sub{margin:0;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+    /* sub-brand stack */
+    .bc-subrow{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.02em;color:#f4f6ff}
+    .bc-subrow .brand-mark{height:26px;width:26px;flex:none}
+    /* white palette tile */
+    .bc-bigword{font-weight:800;font-size:clamp(1.5rem,2.6vw,2.2rem);letter-spacing:-.035em;color:#0e1222;line-height:1}
+    .bc-bigword .t{color:#0e7490}
+    .bc-palstrip{display:flex;gap:10px;flex-wrap:wrap}
+    .bc-palstrip>div{display:flex;flex-direction:column;gap:4px;min-width:52px;flex:1}
+    .bc-palstrip i{height:34px;border-radius:8px;border:1px solid rgba(13,15,30,.12)}
+    .bc-palstrip b{font-size:.72rem;color:#0e1222}
+    .bc-palstrip code{font-family:var(--font-mono);font-size:.62rem;color:#4a5266}
+    /* white kit tile */
+    .bc-kiticons{display:flex;flex-wrap:wrap;gap:14px}
+    .bc-kiticons svg{width:25px;height:25px;color:#0e1222}
+    .bc-tagchip{display:inline-block;font-weight:800;font-size:.92rem;letter-spacing:-.01em;color:#06121a;background:var(--grad-accent);padding:8px 13px;border-radius:999px;align-self:flex-start}
+    .bc-kit-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4a5266}
+    /* narrow rail tile */
+    .bc-rail-block b{display:block;font-size:.84rem;font-weight:700;color:#f4f6ff}
+    .bc-rail-block code{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+    .bc-rail-grad{flex:1;min-height:54px;border-radius:12px;background:var(--grad-accent);box-shadow:var(--glow-accent)}
+    /* purple membership tile */
+    .bc-t-card .bc-mock-card{flex:1}
+    .bc-ticket{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 11px}
+    .bc-ticket .t{color:#6ee7b7}
+    /* storefront sign tile */
+    .bc-signtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;padding:20px;text-align:center}
+    .bc-signtile .brand-mark{height:40px;width:40px;filter:drop-shadow(0 0 18px rgba(139,92,246,.7))}
+    .bc-signtile .sw{font-weight:800;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.02em;color:#fff;text-shadow:0 0 24px rgba(34,211,238,.5)}
+    .bc-signtile .sw .t{color:var(--cyan)}
+    .bc-signtile .ss{font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+    /* window-decal tile */
+    .bc-decalrow{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:#cdd6e8;border-bottom:1px solid var(--border);padding-bottom:7px}
+    .bc-decalrow:last-child{border-bottom:0;padding-bottom:0}
+    .bc-decalrow b{color:#fff}
+    .bc-reveal{will-change:opacity,transform}
+    @media (max-width:900px){
+      .bc-board{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(128px,auto);
+        grid-template-areas:
+          "logo  logo"
+          "subbr kit"
+          "pal   pal"
+          "prod1 rail"
+          "store decal"
+          "card  card"
+          "inter prod2";}
+    }
+    @media (max-width:560px){
+      .bc-board{grid-template-columns:1fr;grid-template-areas:none;grid-auto-rows:auto}
+      .bc-board>*{grid-area:auto!important;min-height:130px}
+    }
     .bc-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius-pill);background:var(--panel-2);border:1px solid var(--border-2);font-size:.86rem;font-weight:700;color:#dbe3f4}
     .bc-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,#8b5cf6);flex:none;box-shadow:0 0 12px -1px var(--accent,#8b5cf6)}
 
@@ -560,17 +656,104 @@
   <main id="main">
     <div class="wrap">
 
-      <!-- Cover -->
-      <section class="bc-cover" aria-label="Cover">
-        <svg class="brand-mark mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
-        <span class="eyebrow">Nuera Tech · Brand concept board · v1</span>
-        <h1>Phone repair, <span class="grad-text">leveled up.</span></h1>
-        <p>A first-round identity concept board — the full Nuera Tech visual system and its sub-brand family, presented like a founding brand deck.</p>
-        <div class="bc-cover-chips">
-          <span class="bc-chip"><span class="dot" style="--accent:#22d3ee"></span> Nuera Tech</span>
-          <span class="bc-chip"><span class="dot" style="--accent:#34d399"></span> NueraCare</span>
-          <span class="bc-chip"><span class="dot" style="--accent:#8b5cf6"></span> NueraExpress</span>
-          <span class="bc-chip"><span class="dot" style="--accent:#fbbf24"></span> NueraTrade</span>
+      <!-- Brand board (hero) -->
+      <section class="bc-board-wrap" aria-labelledby="board-h">
+        <div class="bc-board-head">
+          <span class="eyebrow">Nuera Tech · Brand concept board · v1</span>
+          <h1 id="board-h">The brand, <span class="grad-text">on one page.</span></h1>
+          <p>The whole Nuera Tech identity at a glance — the pulse “N”, the wordmark, the sub-brand family, the palette and real-world applications. The full system breaks down below.</p>
+        </div>
+        <div class="bc-board">
+
+          <!-- a · primary lockup -->
+          <div class="bc-tile bc-t-logo bc-reveal">
+            <span class="bc-board-lockup"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="w">Nuera <span class="t">Tech</span></span></span>
+            <p class="bc-board-sub">NueraCare · NueraExpress · NueraTrade</p>
+          </div>
+
+          <!-- b · sub-brand stack -->
+          <div class="bc-tile bc-t-subbr bc-reveal">
+            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#34d399">Care</span></span>
+            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#8b5cf6">Express</span></span>
+            <span class="bc-subrow"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>Nuera<span style="color:#fbbf24">Trade</span></span>
+          </div>
+
+          <!-- c · product shot -->
+          <div class="bc-tile bc-tile--flush bc-tile--shot1 bc-t-prod1 bc-reveal" role="img" aria-label="Hero product shot — a rim-lit repaired phone on ink">
+            <span class="t-tag">Product</span>
+            <div class="t-cap">Rim-lit on ink</div>
+          </div>
+
+          <!-- d · palette (white) -->
+          <div class="bc-tile bc-tile--white bc-t-pal bc-reveal">
+            <div class="bc-bigword">Nuera<span class="t">Tech</span></div>
+            <div class="bc-palstrip">
+              <div><i style="background:#07070c"></i><b>Ink</b><code>#07070c</code></div>
+              <div><i style="background:#8b5cf6"></i><b>Purple</b><code>#8b5cf6</code></div>
+              <div><i style="background:#22d3ee"></i><b>Cyan</b><code>#22d3ee</code></div>
+              <div><i style="background:#34d399"></i><b>Green</b><code>#34d399</code></div>
+              <div><i style="background:#fbbf24"></i><b>Amber</b><code>#fbbf24</code></div>
+            </div>
+          </div>
+
+          <!-- e · repair icon kit + tagline (white) -->
+          <div class="bc-tile bc-tile--white bc-t-kit bc-reveal">
+            <span class="bc-kit-label">Repair-native icons</span>
+            <div class="bc-kiticons" role="img" aria-label="Repair icon set: screen, battery, charge port, warranty, speed and same-day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.4"/><path d="M11 18h2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="8" width="16" height="9" rx="2"/><path d="M22 11v3"/><path d="M6 12.5h3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0z"/><path d="M12 15.5V22"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <span class="bc-tagchip">Phone repair that's always cheaper.</span>
+          </div>
+
+          <!-- f · rail: near-white + signature gradient -->
+          <div class="bc-tile bc-t-rail bc-reveal">
+            <div class="bc-rail-block"><b>Near-white</b><code>#f4f6ff</code></div>
+            <div class="bc-rail-block"><b>Signature gradient</b><code>#8b5cf6 → #22d3ee</code></div>
+            <div class="bc-rail-grad" aria-hidden="true"></div>
+          </div>
+
+          <!-- g · NueraCare membership (purple) -->
+          <div class="bc-tile bc-tile--purple bc-t-card bc-reveal">
+            <div class="bc-mock-card" style="--accent:#34d399" role="img" aria-label="NueraCare membership card concept">
+              <div class="top"><svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg><span class="kind">Membership</span></div>
+              <div class="name">Nuera<span>Care</span></div>
+              <div class="meta"><span>Protection plan</span><span>•••• 4666</span></div>
+            </div>
+            <div class="bc-ticket"><span>Same-day <span class="t">fast-lane</span> ticket</span><span>EXP-208</span></div>
+          </div>
+
+          <!-- h · storefront sign -->
+          <div class="bc-tile bc-tile--flush bc-tile--store bc-t-store bc-reveal" role="img" aria-label="Illuminated storefront sign concept">
+            <div class="bc-signtile">
+              <svg class="brand-mark" aria-hidden="true"><use href="#nuera-mark"/></svg>
+              <span class="sw">Nuera<span class="t">Tech</span></span>
+              <span class="ss">Guelph</span>
+            </div>
+          </div>
+
+          <!-- i · window decal -->
+          <div class="bc-tile bc-t-decal bc-reveal">
+            <div class="bc-decalrow"><b>Walk-ins welcome</b><span>Same-day</span></div>
+            <div class="bc-decalrow"><span>Mon–Sat</span><span>10–7</span></div>
+            <div class="bc-decalrow"><span>Window decal</span><span style="color:var(--green-lt);font-weight:700">WhatsApp</span></div>
+          </div>
+
+          <!-- j · shop interior -->
+          <div class="bc-tile bc-tile--flush bc-tile--bench bc-t-inter bc-reveal" role="img" aria-label="Shop interior with a neon-lit repair bench">
+            <span class="t-tag">Interior</span>
+            <div class="t-cap">The repair bench</div>
+          </div>
+
+          <!-- k · product shot + brand promise -->
+          <div class="bc-tile bc-tile--flush bc-tile--shot2 bc-t-prod2 bc-reveal" role="img" aria-label="Product shot carrying the brand promise">
+            <div class="t-cap">Speed, trust &amp; <span class="t">honest pricing.</span></div>
+          </div>
+
         </div>
       </section>
 
@@ -687,12 +870,12 @@
           <p class="sub">A disciplined dark palette: a near-black canvas, two brand accents and an action green. Tap a field to copy its hex. Full HEX / RGB / CMYK lives in the <a href="/brand#palette" style="color:var(--cyan)">Brand Book</a>.</p>
         </div>
         <div class="bc-colorfields bc-reveal">
-          <button class="bc-field dark" type="button" data-copy="#07070c" style="background:#07070c" aria-label="Copy Ink hex #07070c"><b>Ink</b><code>#07070c</code></button>
-          <button class="bc-field" type="button" data-copy="#8b5cf6" style="background:#8b5cf6" aria-label="Copy Purple hex #8b5cf6"><b>Purple</b><code>#8b5cf6</code></button>
-          <button class="bc-field" type="button" data-copy="#22d3ee" style="background:#22d3ee" aria-label="Copy Cyan hex #22d3ee"><b style="color:#06222a">Cyan</b><code style="color:#06222a">#22d3ee</code></button>
-          <button class="bc-field" type="button" data-copy="#34d399" style="background:#34d399" aria-label="Copy Green hex #34d399"><b style="color:#06120c">Green</b><code style="color:#06120c">#34d399</code></button>
-          <button class="bc-field" type="button" data-copy="#fbbf24" style="background:#fbbf24" aria-label="Copy Amber hex #fbbf24"><b style="color:#241a00">Amber</b><code style="color:#241a00">#fbbf24</code></button>
-          <button class="bc-field light" type="button" data-copy="#f4f6ff" style="background:#f4f6ff" aria-label="Copy Paper hex #f4f6ff"><b>Paper</b><code>#f4f6ff</code></button>
+          <button class="bc-field dark" type="button" data-copy="#07070c" style="background:#07070c" aria-label="Copy Ink #07070c"><b>Ink</b> <code>#07070c</code></button>
+          <button class="bc-field" type="button" data-copy="#8b5cf6" style="background:#8b5cf6" aria-label="Copy Purple #8b5cf6"><b style="color:#0a0414">Purple</b> <code style="color:#0a0414;opacity:1">#8b5cf6</code></button>
+          <button class="bc-field" type="button" data-copy="#22d3ee" style="background:#22d3ee" aria-label="Copy Cyan #22d3ee"><b style="color:#06222a">Cyan</b> <code style="color:#06222a">#22d3ee</code></button>
+          <button class="bc-field" type="button" data-copy="#34d399" style="background:#34d399" aria-label="Copy Green #34d399"><b style="color:#06120c">Green</b> <code style="color:#06120c">#34d399</code></button>
+          <button class="bc-field" type="button" data-copy="#fbbf24" style="background:#fbbf24" aria-label="Copy Amber #fbbf24"><b style="color:#241a00">Amber</b> <code style="color:#241a00">#fbbf24</code></button>
+          <button class="bc-field light" type="button" data-copy="#f4f6ff" style="background:#f4f6ff" aria-label="Copy Paper #f4f6ff"><b>Paper</b> <code>#f4f6ff</code></button>
         </div>
       </section>
 
@@ -875,7 +1058,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
               <span class="bc-slot-label">Drop the hero product shot</span>
               <span class="bc-slot-hint">Rim-lit device on ink, three-quarter angle.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-hero" aria-label="Copy hero photo prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
+              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-hero" aria-label="Copy image prompt for the hero shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
             </div>
             <pre id="p-photo-hero">Product photograph for Nuera Tech: a single freshly-repaired smartphone, three-quarter angle, catching a purple→cyan rim light against a near-black background. Crisp, premium, minimal props, soft reflection. Portrait 4:5.</pre>
           </figure>
@@ -885,7 +1068,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
               <span class="bc-slot-label">Drop the repair-bench shot</span>
               <span class="bc-slot-hint">Warm, clean workspace; hands mid-repair under soft neon.</span>
-              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-bench" aria-label="Copy bench photo prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
+              <button class="bc-slot-copy" type="button" data-copy-target="#p-photo-bench" aria-label="Copy image prompt for the bench shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copy image prompt</button>
             </div>
             <pre id="p-photo-bench">Lifestyle photograph for Nuera Tech: a clean, warm repair bench, brushed-metal tools, soft purple/cyan neon glow, a technician's hands mid-repair. Honest and human, not sterile or stocky. Landscape 3:2.</pre>
           </figure>

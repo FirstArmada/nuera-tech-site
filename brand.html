@@ -121,7 +121,7 @@
       --color-border:rgba(15,18,40,.12);--color-border-strong:rgba(15,18,40,.2);
       --color-text-primary:#0e1222;--color-text-secondary:#3f4763;--color-text-tertiary:#5b6480;
       --color-accent:#7c3aed;--color-accent-soft:#6d28d9;--color-accent-2:#0e7490;
-      --color-on-accent:#fff;--color-on-success:#053527;--color-on-danger:#fff;--color-on-warning:#3a2a00;
+      --color-on-accent:#fff;--color-on-success:#031e15;--color-on-danger:#fff;--color-on-warning:#3a2a00;
       --color-success:#0f9d6b;--color-success-text:#0a7d54;--color-danger:#dc2626;--color-warning:#b45309;
       --color-save:#0a7d54;--color-was:#dc2626;
       --repair-screen:#6d28d9;--repair-battery:#0a7d54;--repair-backglass:#b45309;--repair-chargeport:#0e7490;
@@ -148,10 +148,11 @@
     :root[data-theme="light"] .grain{opacity:.02}
     :root[data-theme="light"] .btn-secondary:hover{background:rgba(15,18,40,.1)}
     :root[data-theme="light"] .btn-ghost:hover{background:rgba(15,18,40,.08)}
-    :root[data-theme="light"] :is(.hnav a,footer a){color:var(--color-text-secondary)}
-    :root[data-theme="light"] :is(.hnav a:hover,footer a:hover){color:var(--color-text-primary)}
+    :root[data-theme="light"] :is(.hnav a,.mobile-nav a,footer a){color:var(--color-text-secondary)}
+    :root[data-theme="light"] :is(.hnav a:hover,.mobile-nav a:hover,footer a:hover){color:var(--color-text-primary)}
     :root[data-theme="light"] .hnav a:hover{background:var(--panel-2)}
     :root[data-theme="light"] .hnav a[aria-current=page]{color:#fff}
+    :root[data-theme="light"] .foot-bottom{opacity:1;color:var(--color-text-tertiary)}
     /* brand-book components: pale gray text → ink */
     :root[data-theme="light"] :is(.bb-lead,.bb-callout p,.bb-list li,.bb-brief-item p,.bb-codebar code,.bb-variant .cap,.bb-dl a,.bb-tag,.bb-badge,.bb-chipbtn,.bb-subnav a){color:var(--color-text-secondary)}
     :root[data-theme="light"] :is(.bb-lead strong,.bb-callout b,.bb-brief-item .hl){color:var(--color-text-primary)}
@@ -399,6 +400,45 @@
     .bb-card.do .bb-list li::before{background:var(--green-lt)}
     .bb-card.dont .bb-list li::before{background:var(--red)}
 
+    /* 04 — Light & dark themes: live canvas previews (show the palette, don't just list it).
+       Stage colours are hard-coded per theme so the preview reads identically on either site theme;
+       the card chrome uses semantic tokens so it stays AA in both. */
+    .bb-canvases{display:grid;gap:16px;margin-top:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+    .bb-canvas{display:flex;flex-direction:column;gap:14px;border:1px solid var(--border);border-radius:var(--radius-24);padding:18px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+    .bb-canvas-head{display:flex;align-items:center;gap:10px}
+    .bb-canvas-head h3{margin:0;font-size:1.04rem;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+    .bb-canvas-head h3 svg{width:18px;height:18px;flex:none;color:var(--purple-lt)}
+    .bb-canvas-tag{margin-left:auto;font-family:var(--font-mono);font-size:.68rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border-2);border-radius:var(--radius-pill);padding:5px 10px}
+    .bb-stage{border-radius:var(--radius-16);padding:15px;display:flex;flex-direction:column}
+    .bb-stage.dark{background:#07070c;border:1px solid rgba(255,255,255,.07)}
+    .bb-stage.light{background:#f6f7fb;border:1px solid rgba(15,18,40,.08)}
+    .bb-stage-surface{border-radius:var(--radius-12);padding:13px 15px}
+    .bb-stage.dark .bb-stage-surface{background:#0c0d16;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+    .bb-stage.light .bb-stage-surface{background:#eef0f7;box-shadow:inset 0 0 0 1px rgba(15,18,40,.06)}
+    .bb-stage-lockup{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.04rem;letter-spacing:-.02em}
+    .bb-stage-lockup .mark{width:21px;height:21px;flex:none}
+    .bb-stage.dark .bb-stage-lockup{color:#f4f6ff}
+    .bb-stage.dark .bb-stage-lockup .t{color:#22d3ee}
+    .bb-stage.light .bb-stage-lockup{color:#0e1222}
+    .bb-stage.light .bb-stage-lockup .t{color:#0e7490}
+    .bb-stage-sub{display:block;margin-top:5px;font-size:.8rem;line-height:1.4}
+    .bb-stage.dark .bb-stage-sub{color:#9fa9bd}
+    .bb-stage.light .bb-stage-sub{color:#475569}
+    .bb-stage-dots{display:flex;gap:7px;margin-top:13px}
+    .bb-stage-dots span{width:24px;height:24px;border-radius:50%}
+    .bb-stage.dark .bb-stage-dots span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+    .bb-stage.light .bb-stage-dots span{box-shadow:inset 0 0 0 1px rgba(15,18,40,.14)}
+    .bb-stage-grad{height:10px;border-radius:var(--radius-pill);margin-top:11px}
+    .bb-stage.dark .bb-stage-grad{background:linear-gradient(100deg,#c4b5fd,#8b5cf6 45%,#22d3ee)}
+    .bb-stage.light .bb-stage-grad{background:linear-gradient(100deg,#7c3aed,#6d28d9 45%,#0e7490)}
+    .bb-tokens{display:flex;flex-wrap:wrap;gap:8px}
+    .bb-tok{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.73rem;color:var(--muted);border:1px solid var(--border-2);border-radius:var(--radius-pill);padding:5px 11px 5px 7px;background:var(--panel-2)}
+    .bb-tok i{width:13px;height:13px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+    .bb-canvas-foot{margin:0;font-size:.86rem;line-height:1.55;color:var(--muted)}
+    .bb-canvas-foot b{color:var(--text)}
+    .bb-canvas-foot code{font-family:var(--font-mono);font-size:.82em;color:var(--text);overflow-wrap:anywhere}
+    @media (max-width:520px){.bb-canvas-tag{display:none}}
+
     .bb-brief{counter-reset:brief;display:grid;gap:14px;margin-top:var(--space-4)}
     .bb-brief-item{display:flex;gap:16px;border:1px solid var(--border);border-radius:var(--radius-16);padding:18px 20px;background:var(--panel)}
     .bb-brief-item::before{counter-increment:brief;content:counter(brief);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--color-on-accent);background:var(--grad-accent);box-shadow:var(--glow-accent)}
@@ -549,7 +589,7 @@
           <h3>Brand &amp; accent</h3>
           <p class="bb-group-sub">The identity. Purple leads; cyan is the co-accent and gradient endpoint.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#8b5cf6" aria-label="Copy Brand Purple, hex #8b5cf6">
+            <button class="bb-swatch" type="button" data-copy="#8b5cf6">
               <span class="bb-swatch-chip" style="--c:#8b5cf6"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Brand Purple</span><code class="bb-swatch-token">--color-accent</code>
@@ -557,7 +597,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#c4b5fd" aria-label="Copy Purple Light, hex #c4b5fd">
+            <button class="bb-swatch" type="button" data-copy="#c4b5fd">
               <span class="bb-swatch-chip" style="--c:#c4b5fd"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Purple Light</span><code class="bb-swatch-token">--color-accent-soft</code>
@@ -565,7 +605,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#22d3ee" aria-label="Copy Brand Cyan, hex #22d3ee">
+            <button class="bb-swatch" type="button" data-copy="#22d3ee">
               <span class="bb-swatch-chip" style="--c:#22d3ee"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Brand Cyan</span><code class="bb-swatch-token">--color-accent-2</code>
@@ -580,7 +620,7 @@
           <h3>Action &amp; status</h3>
           <p class="bb-group-sub">Functional only — booking, savings, categories and errors. Never decorative.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#34d399" aria-label="Copy Action Green, hex #34d399">
+            <button class="bb-swatch" type="button" data-copy="#34d399">
               <span class="bb-swatch-chip" style="--c:#34d399"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Action Green</span><code class="bb-swatch-token">--color-success</code>
@@ -588,7 +628,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#6ee7b7" aria-label="Copy Green Light, hex #6ee7b7">
+            <button class="bb-swatch" type="button" data-copy="#6ee7b7">
               <span class="bb-swatch-chip" style="--c:#6ee7b7"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Green Light</span><code class="bb-swatch-token">--c-green-300</code>
@@ -596,7 +636,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#fbbf24" aria-label="Copy Amber, hex #fbbf24">
+            <button class="bb-swatch" type="button" data-copy="#fbbf24">
               <span class="bb-swatch-chip" style="--c:#fbbf24"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Amber</span><code class="bb-swatch-token">--color-warning</code>
@@ -604,7 +644,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#ef4444" aria-label="Copy Danger Red, hex #ef4444">
+            <button class="bb-swatch" type="button" data-copy="#ef4444">
               <span class="bb-swatch-chip" style="--c:#ef4444"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Danger Red</span><code class="bb-swatch-token">--color-danger</code>
@@ -619,7 +659,7 @@
           <h3>Ink &amp; backgrounds</h3>
           <p class="bb-group-sub">The canvas the logo and UI sit on. All near-black.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#07070c" aria-label="Copy Ink 900, hex #07070c">
+            <button class="bb-swatch" type="button" data-copy="#07070c">
               <span class="bb-swatch-chip" style="--c:#07070c"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Ink 900 · page</span><code class="bb-swatch-token">--color-bg</code>
@@ -627,7 +667,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#0c0d16" aria-label="Copy Ink 800, hex #0c0d16">
+            <button class="bb-swatch" type="button" data-copy="#0c0d16">
               <span class="bb-swatch-chip" style="--c:#0c0d16"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Ink 800 · raised</span><code class="bb-swatch-token">--color-bg-raised</code>
@@ -635,7 +675,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#0f0d18" aria-label="Copy Logo Badge, hex #0f0d18">
+            <button class="bb-swatch" type="button" data-copy="#0f0d18">
               <span class="bb-swatch-chip" style="--c:#0f0d18"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Logo Badge</span><code class="bb-swatch-token">mark background</code>
@@ -650,7 +690,7 @@
           <h3>Neutrals &amp; text</h3>
           <p class="bb-group-sub">Type and structural surfaces. The trust-neutral slate carries credibility cues.</p>
           <div class="bb-swatches">
-            <button class="bb-swatch" type="button" data-copy="#f4f6ff" aria-label="Copy Text Primary, hex #f4f6ff">
+            <button class="bb-swatch" type="button" data-copy="#f4f6ff">
               <span class="bb-swatch-chip" style="--c:#f4f6ff"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Primary</span><code class="bb-swatch-token">--color-text-primary</code>
@@ -658,7 +698,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#9fa9bd" aria-label="Copy Text Secondary, hex #9fa9bd">
+            <button class="bb-swatch" type="button" data-copy="#9fa9bd">
               <span class="bb-swatch-chip" style="--c:#9fa9bd"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Secondary</span><code class="bb-swatch-token">--color-text-secondary</code>
@@ -666,7 +706,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#8794ab" aria-label="Copy Text Tertiary, hex #8794ab">
+            <button class="bb-swatch" type="button" data-copy="#8794ab">
               <span class="bb-swatch-chip" style="--c:#8794ab"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Text Tertiary</span><code class="bb-swatch-token">--color-text-tertiary</code>
@@ -674,7 +714,7 @@
                 <span class="bb-copyhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Click to copy</span>
               </span>
             </button>
-            <button class="bb-swatch" type="button" data-copy="#636f88" aria-label="Copy Trust Neutral, hex #636f88">
+            <button class="bb-swatch" type="button" data-copy="#636f88">
               <span class="bb-swatch-chip" style="--c:#636f88"></span>
               <span class="bb-swatch-body">
                 <span class="bb-swatch-name">Trust Neutral</span><code class="bb-swatch-token">--c-trust-500</code>
@@ -710,25 +750,50 @@
           <h2>One palette, two canvases</h2>
           <p class="bb-note">Nuera Tech ships <b>both themes from a single token set</b>. The app follows the operating system by default and remembers a persistent override via the header toggle. The brand DNA — the purple→cyan signature, action green, tight Inter rhythm — stays constant; only the canvas and the exact accent values change.</p>
         </div>
-        <div class="bb-cols">
-          <div class="bb-card">
-            <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg> Dark canvas</h3>
-            <ul class="bb-list">
-              <li>Page sits on <b>Ink 900 #07070c</b> (raised surfaces on Ink 800 #0c0d16).</li>
-              <li>Accents run at full vibrancy: purple #8b5cf6, cyan #22d3ee.</li>
-              <li>Gradient stops: #c4b5fd → #8b5cf6 → #22d3ee.</li>
-              <li>The default for OLED-friendly, app-like, tech-forward moments.</li>
-            </ul>
-          </div>
-          <div class="bb-card">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light canvas</h3>
-            <ul class="bb-list">
-              <li>Page sits on a soft <b>off-white #f6f7fb</b> (raised surfaces on #eef0f7).</li>
-              <li>Accents <b>darken for AA legibility</b>: accent #7c3aed, cyan #0e7490.</li>
-              <li>Gradient stops: #7c3aed → #6d28d9 → #0e7490.</li>
-              <li>Same hierarchy and ink text (#0e1222) for bright, daylight reading.</li>
-            </ul>
-          </div>
+        <div class="bb-canvases">
+          <article class="bb-canvas">
+            <header class="bb-canvas-head">
+              <h3><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg> Dark canvas</h3>
+              <span class="bb-canvas-tag">Default · OLED</span>
+            </header>
+            <div class="bb-stage dark" aria-hidden="true">
+              <div class="bb-stage-surface">
+                <span class="bb-stage-lockup"><svg class="mark" viewBox="0 0 40 40"><use href="#nuera-mark"/></svg>Nuera <span class="t">Tech</span></span>
+                <span class="bb-stage-sub">Same-day phone repair · Guelph</span>
+              </div>
+              <div class="bb-stage-dots"><span style="background:#8b5cf6"></span><span style="background:#22d3ee"></span><span style="background:#34d399"></span></div>
+              <div class="bb-stage-grad"></div>
+            </div>
+            <div class="bb-tokens">
+              <span class="bb-tok"><i style="background:#07070c"></i>Page #07070c</span>
+              <span class="bb-tok"><i style="background:#0c0d16"></i>Raised #0c0d16</span>
+              <span class="bb-tok"><i style="background:#8b5cf6"></i>Purple #8b5cf6</span>
+              <span class="bb-tok"><i style="background:#22d3ee"></i>Cyan #22d3ee</span>
+            </div>
+            <p class="bb-canvas-foot">Accents run at <b>full vibrancy</b> — the OLED-friendly, app-like default. Signature gradient <code>#c4b5fd → #8b5cf6 → #22d3ee</code>.</p>
+          </article>
+
+          <article class="bb-canvas">
+            <header class="bb-canvas-head">
+              <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light canvas</h3>
+              <span class="bb-canvas-tag">Daylight · AA</span>
+            </header>
+            <div class="bb-stage light" aria-hidden="true">
+              <div class="bb-stage-surface">
+                <span class="bb-stage-lockup"><svg class="mark" viewBox="0 0 40 40"><use href="#nuera-mark"/></svg>Nuera <span class="t">Tech</span></span>
+                <span class="bb-stage-sub">Same-day phone repair · Guelph</span>
+              </div>
+              <div class="bb-stage-dots"><span style="background:#7c3aed"></span><span style="background:#0e7490"></span><span style="background:#0a7d54"></span></div>
+              <div class="bb-stage-grad"></div>
+            </div>
+            <div class="bb-tokens">
+              <span class="bb-tok"><i style="background:#f6f7fb"></i>Page #f6f7fb</span>
+              <span class="bb-tok"><i style="background:#eef0f7"></i>Raised #eef0f7</span>
+              <span class="bb-tok"><i style="background:#7c3aed"></i>Accent #7c3aed</span>
+              <span class="bb-tok"><i style="background:#0e7490"></i>Cyan #0e7490</span>
+            </div>
+            <p class="bb-canvas-foot">Accents <b>darken for AA legibility</b> — same hierarchy, ink text <code>#0e1222</code> for daylight reading. Gradient <code>#7c3aed → #6d28d9 → #0e7490</code>.</p>
+          </article>
         </div>
         <div class="bb-callout" style="margin-top:18px">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
