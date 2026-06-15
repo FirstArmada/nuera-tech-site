@@ -53,7 +53,16 @@ function startServer() {
 const ROUTES = ['/', '/brand-concept.html'];
 const THEMES = ['dark', 'light'];
 
-async function auditPage(browser, route, theme) {
+// Resting pages × both themes, plus interactive end-states worth auditing on their own. The device
+// sheet is a native <dialog aria-modal> opened with showModal(); auditing it OPEN proves the modal
+// content is clean AND that the natively-inert background never trips aria-hidden-focus (the site
+// uses the top-layer for inertness — it never sets aria-hidden on the page, so that rule can't fire).
+const SCENARIOS = [
+  ...ROUTES.flatMap((route) => THEMES.map((theme) => ({ route, theme, label: `${route} · ${theme}` }))),
+  ...THEMES.map((theme) => ({ route: '/', theme, openModal: true, label: `/ (device modal open) · ${theme}` })),
+];
+
+async function auditPage(browser, { route, theme, openModal }) {
   // reducedMotion so the site's CSS snaps reveal sections to their settled opacity:1 state —
   // the audit must judge the resting page, never a transient reveal-fade frame.
   const page = await browser.newPage({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
@@ -72,6 +81,13 @@ async function auditPage(browser, route, theme) {
     '*,*::before,*::after{content-visibility:visible !important}'
     + '.reveal,.bc-reveal{opacity:1 !important;transform:none !important}' });
   await page.waitForTimeout(120); // let layout settle after un-deferring content-visibility
+  if (openModal) {
+    // Open the device sheet exactly as a user does — click the first device card — then wait for the
+    // native dialog to enter the top layer before auditing its settled open state.
+    await page.click('#grid .card');
+    await page.waitForSelector('#detail[open]', { timeout: 5000 });
+    await page.waitForTimeout(150); // dialog body renders synchronously; let it settle
+  }
   await page.addScriptTag({ content: axe.source });
   const results = await page.evaluate(async () =>
     await window.axe.run(document, {
@@ -90,29 +106,27 @@ async function auditPage(browser, route, theme) {
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   let totalViolations = 0, totalPasses = 0;
   try {
-    for (const route of ROUTES) {
-      for (const theme of THEMES) {
-        const label = `${route} · ${theme}`;
-        const results = await auditPage(browser, route, theme);
-        const v = results.violations || [];
-        totalPasses += results.passes.length;
-        if (v.length) {
-          totalViolations += v.length;
-          console.error(`✗ ${label}: ${v.length} WCAG 2.1 A/AA violation(s)`);
-          for (const x of v) {
-            console.error(`    [${x.impact}] ${x.id} — ${x.help}`);
-            for (const n of x.nodes) console.error(`        ${n.target.join(' ')}`);
-          }
-        } else {
-          console.log(`✓ ${label}: 0 violations · ${results.passes.length} checks passed`);
+    for (const scenario of SCENARIOS) {
+      const label = scenario.label;
+      const results = await auditPage(browser, scenario);
+      const v = results.violations || [];
+      totalPasses += results.passes.length;
+      if (v.length) {
+        totalViolations += v.length;
+        console.error(`✗ ${label}: ${v.length} WCAG 2.1 A/AA violation(s)`);
+        for (const x of v) {
+          console.error(`    [${x.impact}] ${x.id} — ${x.help}`);
+          for (const n of x.nodes) console.error(`        ${n.target.join(' ')}`);
         }
+      } else {
+        console.log(`✓ ${label}: 0 violations · ${results.passes.length} checks passed`);
       }
     }
     if (totalViolations) {
-      console.error(`\naxe-core: ${totalViolations} total WCAG 2.1 A/AA violation(s) across ${ROUTES.length} pages × ${THEMES.length} themes`);
+      console.error(`\naxe-core: ${totalViolations} total WCAG 2.1 A/AA violation(s) across ${SCENARIOS.length} scenarios`);
       process.exitCode = 1;
     } else {
-      console.log(`\naxe-core: 0 violations (WCAG 2.1 A/AA) across ${ROUTES.length} pages × ${THEMES.length} themes · ${totalPasses} checks passed`);
+      console.log(`\naxe-core: 0 violations (WCAG 2.1 A/AA) across ${SCENARIOS.length} scenarios · ${totalPasses} checks passed`);
     }
   } finally {
     await browser.close().catch(() => {});
