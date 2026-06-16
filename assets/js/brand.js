@@ -36,14 +36,33 @@ if (header) {
 /* Reading-progress bar — scaleX driven by --p (0–1) */
 const progress = $('#scroll-progress-bar');
 if (progress) {
+  let maxScroll = 0;
+  const recalcMax = () => {
+    const el = document.documentElement;
+    maxScroll = el.scrollHeight - el.clientHeight;
+  };
+  recalcMax();
+
+  let ticking = false;
   const update = () => {
     const el = document.documentElement;
-    const max = el.scrollHeight - el.clientHeight;
-    progress.style.setProperty('--p', max > 0 ? (el.scrollTop / max).toFixed(4) : 0);
+    progress.style.setProperty('--p', maxScroll > 0 ? (el.scrollTop / maxScroll).toFixed(4) : 0);
+    ticking = false;
   };
   update();
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  addEventListener('resize', () => {
+    recalcMax();
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
 }
 
 /* Toast (single aria-live region, mirrors app.js flash()) */
