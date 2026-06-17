@@ -104,7 +104,11 @@ const money = (n) => '$' + Number(n).toFixed(Number.isInteger(n) ? 0 : 2);
 const moneyExact = (n) => '$' + Number(n).toFixed(2);
 // Percent cheaper than the compared (typical) price. Callers guard base > 0.
 const pctLess = (saved, base) => Math.round((saved / base) * 100);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Pre-allocate the HTML entity mapping so it isn't instantiated inside the replace callback on every match.
+const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+
 const cleanVariant = (v) => (!v || v === '-' || v === '—' || v.trim() === '') ? '' : v.trim();
 const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
