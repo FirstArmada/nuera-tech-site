@@ -4,3 +4,6 @@
 ## 2024-07-24 - [Visual feedback for async clipboard actions]
 **Learning:** The existing "Copy quote" button relied solely on a separate `aria-live` region (`#share-feedback`) for confirmation. While great for screen readers, sighted users experience a disconnect because the element they interacted with (the button) didn't visually react beyond a standard active state.
 **Action:** When implementing copy-to-clipboard interactions, temporarily swap the button's icon to a checkmark and apply a success tint. This anchors the visual feedback directly to the user's point of focus, while maintaining the separate `aria-live` region for robust accessibility without redundant screen reader announcements.
+## 2024-07-25 - [Dynamic text mismatch causing Label in Name violations]
+**Learning:** WCAG 2.5.3 (Label in Name) requires that an element's visible text be included in its accessible name. When UI elements change their state dynamically (like an "Add" button changing to "Added" or a booking CTA updating its price), explicitly setting an `aria-label` that omits the new visible text completely breaks speech recognition software and causes screen reader confusion.
+**Action:** Always ensure that dynamically set `aria-label` attributes contain the exact visible text, often by prepending it directly from the element's `textContent` or updating both strings in tandem.
