@@ -63,3 +63,6 @@ the savings UI must degrade gracefully where `mk_price`/`savings` are null.
 ## 2026-06-10 - [Layout Thrashing in Loops]
 **Learning:** Mixing DOM reads (like `getBoundingClientRect()`) and DOM writes (like `classList.add()`) inside the same loop forces the browser to recalculate layout synchronously on every single iteration, leading to massive layout thrashing and dropped frames, especially during high-frequency events like scrolling.
 **Action:** Always batch DOM operations. In loops, run one loop to collect all reads, and a separate subsequent loop to apply all writes. Additionally, cache expensive layout reads outside of scroll handlers (e.g., using `ResizeObserver`) to avoid recomputing them unnecessarily.
+## 2026-06-11 - [Memory Churn in String Replace]
+**Learning:** Instantiating new mapping objects inside the replacement callback of `String.prototype.replace()` causes significant memory churn and forces frequent garbage collection. In functions called frequently (like HTML escaping), this can lead to memory growth and frame drops due to GC pauses, despite looking like a clean one-liner.
+**Action:** Pre-allocate static mapping objects outside the callback so they are instantiated only once, replacing the inline object creation to improve memory efficiency and reduce garbage collection overhead.
