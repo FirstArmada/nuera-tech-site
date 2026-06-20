@@ -240,9 +240,12 @@ function groupRepairs(repairs) {
     // so the picker never shows two identical-looking options at different prices.
     const best = new Map();
     for (const r of list) {
-      const key = r.repair_type.toLowerCase() + '|' + cleanVariant(r.variant).toLowerCase();
-      const cur = best.get(key);
-      if (!cur || r.price < cur.price) best.set(key, r);
+      // Cache the key on the object to prevent redundant string allocations in the hot loop
+      if (r._key === undefined) {
+        r._key = r.repair_type.toLowerCase() + '|' + cleanVariant(r.variant).toLowerCase();
+      }
+      const cur = best.get(r._key);
+      if (!cur || r.price < cur.price) best.set(r._key, r);
     }
     const opts = [...best.values()].sort((a, b) => a.price - b.price);
     const colors = opts.map((r) => parseColor(r.variant));
@@ -357,7 +360,7 @@ const _modelCollator = new Intl.Collator(undefined, { numeric: true });
 
 // Newest first, grouped by brand (catalog order), then year desc, tier desc, numeric name.
 function chronoCompare(a, b) {
-  return (BRAND_RANK[a.brand] ?? 99) - (BRAND_RANK[b.brand] ?? 99)
+  return a._brandRank - b._brandRank
     || b._year - a._year
     || b._tier - a._tier
     || _modelCollator.compare(a.model, b.model);
@@ -397,6 +400,7 @@ function buildModel(repairs) {
     // Pre-compute the chronological sort keys once per device. chronoCompare runs O(N log N) times
     // during the initial sort; reading d._year/d._tier there avoids re-running the regex-heavy
     // deviceYear()/tierWeight() on every comparison (they're pure functions of the model name).
+    d._brandRank = BRAND_RANK[d.brand] ?? 99;
     d._year = deviceYear(d.model);
     d._tier = tierWeight(d.model);
     // Search index — model + brand names + every repair type (id, chip label, full repair_type)
