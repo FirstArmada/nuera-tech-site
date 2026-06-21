@@ -479,6 +479,7 @@
     .search .clear::after{content:"";position:absolute;inset:-4px;border-radius:50%} /* extend hit area to >=44px (visual stays 36px), mirrors .swatch::after */
     .search .clear.show{display:flex}
     .search .clear:hover{background:rgba(255,255,255,.16);color:#fff}
+    .search .clear:focus-visible{outline:none;box-shadow:var(--ring)}
     .search-kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:2;background:var(--panel-2);border:1px solid var(--border-2);border-radius:4px;padding:2px 6px;color:var(--faint);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:0.75rem;font-weight:700;pointer-events:none;transition:opacity var(--dur-base) var(--ease-out)}
     .search-kbd.hide{opacity:0}
     .filter-row{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;scroll-snap-type:x proximity;scroll-padding-left:2px}
@@ -703,6 +704,7 @@
     .sheet-head .sub{color:var(--muted);font-size:.86rem;margin-top:3px}
     .sheet-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border-2);background:var(--panel-2);color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease,color .15s ease,transform .15s ease}
     .sheet-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}
+    .sheet-close:focus-visible{outline:none;box-shadow:var(--ring)}
     .sheet-body{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px;-webkit-overflow-scrolling:touch}
     /* Repair option groups — one section per repair type, with an inline option picker */
     .rgroup{padding:18px 0;border-bottom:1px solid var(--border)}
@@ -914,6 +916,7 @@
     .share-quote svg{width:17px;height:17px;flex:none}
     .share-quote:hover{background:var(--panel-2);color:#fff;border-color:rgba(139,92,246,.5)}
     .share-quote:active{transform:translateY(1px)}
+    .share-quote:focus-visible{outline:none;box-shadow:var(--ring)}
     .share-feedback{font-size:.85rem;font-weight:700;color:var(--green-lt);opacity:0;transition:opacity .2s ease}
     .share-feedback.show{opacity:1}
 
