@@ -16,7 +16,7 @@ export function makeClient(token) {
 
 export async function getCurrentPricing(octokit) {
   try {
-    const res = await octokit.repos.getContent({ owner: OWNER, repo: REPO, path: PATH, ref: BASE });
+    const res = await octokit.rest.repos.getContent({ owner: OWNER, repo: REPO, path: PATH, ref: BASE });
     const raw = Buffer.from(res.data.content, 'base64').toString('utf8');
     return { json: JSON.parse(raw), sha: res.data.sha, raw };
   } catch (e) {
@@ -28,17 +28,17 @@ export async function getCurrentPricing(octokit) {
 // Create a branch off BASE, commit the new file, open a PR. Returns the PR URL.
 export async function openPricingPr(octokit, { newContent, currentSha, summary, date }) {
   const branch = `pricing-sync/${date}-${Date.now().toString(36)}`;
-  const baseRef = await octokit.git.getRef({ owner: OWNER, repo: REPO, ref: `heads/${BASE}` });
-  await octokit.git.createRef({ owner: OWNER, repo: REPO, ref: `refs/heads/${branch}`, sha: baseRef.data.object.sha });
+  const baseRef = await octokit.rest.git.getRef({ owner: OWNER, repo: REPO, ref: `heads/${BASE}` });
+  await octokit.rest.git.createRef({ owner: OWNER, repo: REPO, ref: `refs/heads/${branch}`, sha: baseRef.data.object.sha });
 
-  await octokit.repos.createOrUpdateFileContents({
+  await octokit.rest.repos.createOrUpdateFileContents({
     owner: OWNER, repo: REPO, path: PATH, branch,
     message: `chore: pricing sync ${date}`,
     content: Buffer.from(newContent, 'utf8').toString('base64'),
     sha: currentSha || undefined,
   });
 
-  const pr = await octokit.pulls.create({
+  const pr = await octokit.rest.pulls.create({
     owner: OWNER, repo: REPO, base: BASE, head: branch,
     title: `chore: pricing sync ${date}`,
     body: summary,
