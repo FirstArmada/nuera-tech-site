@@ -63,3 +63,7 @@ the savings UI must degrade gracefully where `mk_price`/`savings` are null.
 ## 2026-06-10 - [Layout Thrashing in Loops]
 **Learning:** Mixing DOM reads (like `getBoundingClientRect()`) and DOM writes (like `classList.add()`) inside the same loop forces the browser to recalculate layout synchronously on every single iteration, leading to massive layout thrashing and dropped frames, especially during high-frequency events like scrolling.
 **Action:** Always batch DOM operations. In loops, run one loop to collect all reads, and a separate subsequent loop to apply all writes. Additionally, cache expensive layout reads outside of scroll handlers (e.g., using `ResizeObserver`) to avoid recomputing them unnecessarily.
+
+## 2025-02-14 - Optimized HTML Entitiy Escaping performance
+**Learning:** Instantiating objects or maps inside a regex `replace()` callback function has a measurable performance regression. It forces V8 to allocate memory and garbage collect repeatedly for every single matched character, which is particularly bad in high-frequency functions or tight loops like HTML character escaping.
+**Action:** Always extract static mapping objects and regular expressions from the inner scope of replace/map callbacks to the module-level top scope.
