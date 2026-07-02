@@ -104,7 +104,10 @@ const money = (n) => '$' + Number(n).toFixed(Number.isInteger(n) ? 0 : 2);
 const moneyExact = (n) => '$' + Number(n).toFixed(2);
 // Percent cheaper than the compared (typical) price. Callers guard base > 0.
 const pctLess = (saved, base) => Math.round((saved / base) * 100);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// perf: Hoist regex and character map out of loop callback to avoid memory churn and re-evaluations
+const _escRegex = /[&<>"']/g;
+const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s) => String(s).replace(_escRegex, (c) => _escMap[c]);
 const cleanVariant = (v) => (!v || v === '-' || v === '—' || v.trim() === '') ? '' : v.trim();
 const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -320,33 +323,55 @@ const BRAND_RANK = Object.fromEntries(BRANDS.filter((b) => b.id !== 'all').map((
 // Approximate release year from a model name. iPads (and dated iPhone SE) carry an
 // explicit "(YYYY)"; otherwise the generation number maps to a year per family
 // (iPhone n→2008+n, Galaxy S/Note→2000+n, Z Flip/Fold→2018+n, Pixel→2015+n, Tab→2014+n).
+// perf: Hoist regular expression literals to avoid repeated instantiation during initial sort
+const _yearRegexParen = /\((\d{4})\)/;
+const _yearRegexAir = /iphone air/;
+const _yearRegexXsXr = /iphone xs|iphone xr/;
+const _yearRegexX = /iphone x\b/;
+const _yearRegexSe = /iphone se/;
+const _yearRegexDigits = /\d+/;
+const _yearRegexZ = /galaxy z (flip|fold)/;
+const _yearRegexXcover = /xcover/;
+const _yearRegexTab = /galaxy tab/;
+const _yearRegexGalaxy = /galaxy (s|note)/;
+const _yearRegexPixel = /pixel/;
+const _yearRegexIphone = /iphone/;
+
 function deviceYear(model) {
-  const paren = model.match(/\((\d{4})\)/);
+  const paren = model.match(_yearRegexParen);
   if (paren) return +paren[1];
   const m = model.toLowerCase();
-  if (/iphone air/.test(m)) return 2025;
-  if (/iphone xs|iphone xr/.test(m)) return 2018;
-  if (/iphone x\b/.test(m)) return 2017;
-  if (/iphone se/.test(m)) return 2016;
-  const n = parseInt((model.match(/\d+/) || ['0'])[0], 10) || 0;
-  if (/galaxy z (flip|fold)/.test(m)) return 2018 + n;
-  if (/xcover/.test(m)) return 2016 + n;
-  if (/galaxy tab/.test(m)) return 2014 + n;
-  if (/galaxy (s|note)/.test(m)) return 2000 + n;
-  if (/pixel/.test(m)) return 2015 + n;
-  if (/iphone/.test(m)) return 2008 + n;
+  if (_yearRegexAir.test(m)) return 2025;
+  if (_yearRegexXsXr.test(m)) return 2018;
+  if (_yearRegexX.test(m)) return 2017;
+  if (_yearRegexSe.test(m)) return 2016;
+  const n = parseInt((model.match(_yearRegexDigits) || ['0'])[0], 10) || 0;
+  if (_yearRegexZ.test(m)) return 2018 + n;
+  if (_yearRegexXcover.test(m)) return 2016 + n;
+  if (_yearRegexTab.test(m)) return 2014 + n;
+  if (_yearRegexGalaxy.test(m)) return 2000 + n;
+  if (_yearRegexPixel.test(m)) return 2015 + n;
+  if (_yearRegexIphone.test(m)) return 2008 + n;
   return 1900 + n;
 }
 
 // Within one brand+year, float the higher-end / later-positioned variant up.
+// perf: Hoist regular expression literals to avoid repeated instantiation during initial sort
+const _tierRegexMax = /pro max|ultra/;
+const _tierRegexFold = /\bfold\b|pro xl/;
+const _tierRegexPro = /\bpro\b/;
+const _tierRegexPlus = /\bplus\b|\+|\bflip\b/;
+const _tierRegexEdge = /edge/;
+const _tierRegexLite = /\bfe\b|\bse\b|\bmini\b|lite|xcover|\d+e\b/;
+
 function tierWeight(model) {
   const m = model.toLowerCase();
-  if (/pro max|ultra/.test(m)) return 6;
-  if (/\bfold\b|pro xl/.test(m)) return 5;
-  if (/\bpro\b/.test(m)) return 4;
-  if (/\bplus\b|\+|\bflip\b/.test(m)) return 3;
-  if (/edge/.test(m)) return 2;
-  if (/\bfe\b|\bse\b|\bmini\b|lite|xcover|\d+e\b/.test(m)) return 1;
+  if (_tierRegexMax.test(m)) return 6;
+  if (_tierRegexFold.test(m)) return 5;
+  if (_tierRegexPro.test(m)) return 4;
+  if (_tierRegexPlus.test(m)) return 3;
+  if (_tierRegexEdge.test(m)) return 2;
+  if (_tierRegexLite.test(m)) return 1;
   return 2;
 }
 
@@ -657,9 +682,11 @@ let emptyEl = null; // reused empty-state node
 // sets. A non-default sort also reorders the matching cards in the DOM so the visual +
 // keyboard order line up. Tokenised search: every whitespace token must appear in the
 // device's search index (model + repair types), so "iphone 12 battery" matches iPhone 12.
+// perf: Hoist regex out of high-frequency filter operation to prevent memory churn
+const _splitWhitespaceRegex = /\s+/;
 function getMatchingEls(grid) {
   const { brand, type, q, sort, devices } = state;
-  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const tokens = q ? q.split(_splitWhitespaceRegex).filter(Boolean) : [];
   const matchFn = (d) => (brand === 'all' || d.brand === brand)
     && (type === 'all' || d.types.has(type))
     && tokens.every((t) => d.search.includes(t));
@@ -1326,8 +1353,9 @@ function injectStructuredData(data) {
 // fallback so the page is never blank (and works with JS off / offline). On load we
 // fetch /reviews.json (synced from Google by cloud/reviews-sync) and replace the wall +
 // aggregate score with the live values. A failed fetch is non-fatal — the fallback stays.
+// perf: Use the already hoisted _splitWhitespaceRegex
 const initialsOf = (name) =>
-  String(name || '').trim().split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase() || 'G';
+  String(name || '').trim().split(_splitWhitespaceRegex).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase() || 'G';
 
 function starFill(rating) { return Math.round((Math.max(0, Math.min(5, Number(rating) || 0)) / 5) * 100); }
 
