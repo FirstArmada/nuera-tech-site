@@ -17,8 +17,10 @@
 const CHAT_ENDPOINT = 'https://nuera-chat-proxy-360967029120.us-central1.run.app/chat';
 const MAX_TURNS = 12; // trim history to bound proxy cost / prompt size
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Optimization: Pre-allocate HTML entity map and regex to avoid recreating them on every call.
+const _ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const _ESC_REGEX = /[&<>"']/g;
+const esc = (s) => String(s).replace(_ESC_REGEX, (c) => _ESC_MAP[c]);
 
 // Read the shop's WhatsApp number from an existing link so it lives in one place.
 function waHref(text) {
