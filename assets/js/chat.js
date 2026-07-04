@@ -17,8 +17,10 @@
 const CHAT_ENDPOINT = 'https://nuera-chat-proxy-360967029120.us-central1.run.app/chat';
 const MAX_TURNS = 12; // trim history to bound proxy cost / prompt size
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// perf: Hoist regex and map outside the escape function to prevent repeated object allocation and regex recompilation during message render.
+const _escRegex = /[&<>"']/g;
+const _escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (s) => String(s).replace(_escRegex, (c) => _escMap[c]);
 
 // Read the shop's WhatsApp number from an existing link so it lives in one place.
 function waHref(text) {
@@ -28,10 +30,13 @@ function waHref(text) {
   return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
 }
 
+// perf: Hoist regex outside the render function to prevent regex recompilation.
+const _waRegex = /https:\/\/wa\.me\/\d+(?:(?!&quot;|&#39;|&lt;|&gt;|<)[^\s])*/g;
+
 // Escape text, then upgrade any wa.me links the assistant returns into buttons.
 function renderReply(text) {
   const safe = esc(text).replace(/\n/g, '<br>');
-  return safe.replace(/https:\/\/wa\.me\/\d+(?:(?!&quot;|&#39;|&lt;|&gt;|<)[^\s])*/g, (url) =>
+  return safe.replace(_waRegex, (url) =>
     `<a class="nt-chat-wa" href="${url}" target="_blank" rel="noopener">Book on WhatsApp</a>`);
 }
 
