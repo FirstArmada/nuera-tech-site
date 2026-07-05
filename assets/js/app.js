@@ -680,7 +680,7 @@ function renderEmptyState(grid, shown) {
       <span class="empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
       <p class="empty-title">No devices match.</p>
       <p>Try a different model, or message us — we repair more than we can list.</p>
-      <a class="btn btn-wa" href="${waLink('Hi Nuera Tech! Do you repair: ' + (state.q || 'my device') + '?')}" target="_blank" rel="noopener">Ask on WhatsApp</a>`;
+      <a class="btn btn-wa" href="${esc(waLink('Hi Nuera Tech! Do you repair: ' + (state.q || 'my device') + '?'))}" target="_blank" rel="noopener">Ask on WhatsApp</a>`;
     if (!emptyEl.isConnected) grid.appendChild(emptyEl);
   } else if (emptyEl && emptyEl.isConnected) {
     emptyEl.remove();
