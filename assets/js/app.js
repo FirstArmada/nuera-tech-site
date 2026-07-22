@@ -1046,13 +1046,16 @@ function updateBundle() {
   if (!sel.length) {
     if (box) { box.hidden = true; box.innerHTML = ''; }
     if (express) {
-      if (label) label.textContent = 'Book NueraExpress — we come to you';
+      const t = 'Book NueraExpress — we come to you';
+      if (label) label.textContent = t;
       cta.href = waLink(expressGeneralMsg(model));
-      cta.setAttribute('aria-label', `Book NueraExpress same-day on-site repair for ${model} on WhatsApp`);
+      // WCAG 2.5.3 (Label in Name): the accessible name must contain the visible label, so lead with it verbatim.
+      cta.setAttribute('aria-label', `${t} — same-day on-site repair for ${model}, opens WhatsApp`);
     } else {
-      if (label) label.textContent = 'Book this device on WhatsApp';
+      const t = 'Book this device on WhatsApp';
+      if (label) label.textContent = t;
       cta.href = waLink(`Hi Nuera Tech! I'd like to book a repair for my ${model}.`);
-      cta.setAttribute('aria-label', `Book ${model} on WhatsApp`);
+      cta.setAttribute('aria-label', `${t} — ${model}`);
     }
     return;
   }
@@ -1072,11 +1075,13 @@ function updateBundle() {
       </div>
       ${(sel.length === 1 && !express) ? `<p class="bundle-hint">Add one more repair to save ${money(BUNDLE_DISCOUNT)}.</p>` : ''}`;
   }
-  if (label) label.textContent = sel.length === 1
+  const t = sel.length === 1
     ? `Book ${express ? 'NueraExpress' : 'this repair'} — ${moneyExact(final)}`
     : `Book ${sel.length} repairs${express ? ' · Express' : ''} — ${moneyExact(final)}`;
+  if (label) label.textContent = t;
   cta.href = waLink(bundleMsg(model, sel));
-  cta.setAttribute('aria-label', `Book ${sel.length} selected repair${sel.length === 1 ? '' : 's'}${express ? ' (NueraExpress)' : ''} for ${model} on WhatsApp`);
+  // WCAG 2.5.3 (Label in Name): accessible name leads with the verbatim visible label, then device context.
+  cta.setAttribute('aria-label', `${t} for ${model}, opens WhatsApp`);
 }
 
 function optionsHTML(g, gi) {
