@@ -1028,7 +1028,7 @@ function toggleSelect(gi) {
     const ic = btn.querySelector('.rgroup-add-ic'); if (ic) ic.innerHTML = on ? CHECK_SVG : ADD_SVG;
     const tx = btn.querySelector('.rgroup-add-tx'); if (tx) tx.textContent = on ? 'Added' : 'Add';
     const name = state.groups[gi].rtype;
-    btn.setAttribute('aria-label', on ? `Remove ${name} from your booking` : `Add ${name} to your booking`);
+    btn.setAttribute('aria-label', on ? `Added ${name} to your booking — click to remove` : `Add ${name} to your booking`);
   }
   updateBundle();
 }
@@ -1046,13 +1046,15 @@ function updateBundle() {
   if (!sel.length) {
     if (box) { box.hidden = true; box.innerHTML = ''; }
     if (express) {
-      if (label) label.textContent = 'Book NueraExpress — we come to you';
+      const ctaLabelText = 'Book NueraExpress — we come to you';
+      if (label) label.textContent = ctaLabelText;
       cta.href = waLink(expressGeneralMsg(model));
-      cta.setAttribute('aria-label', `Book NueraExpress same-day on-site repair for ${model} on WhatsApp`);
+      cta.setAttribute('aria-label', `${ctaLabelText} for ${model} on WhatsApp`);
     } else {
-      if (label) label.textContent = 'Book this device on WhatsApp';
+      const ctaLabelText = 'Book this device on WhatsApp';
+      if (label) label.textContent = ctaLabelText;
       cta.href = waLink(`Hi Nuera Tech! I'd like to book a repair for my ${model}.`);
-      cta.setAttribute('aria-label', `Book ${model} on WhatsApp`);
+      cta.setAttribute('aria-label', `${ctaLabelText} for ${model} on WhatsApp`);
     }
     return;
   }
@@ -1072,11 +1074,12 @@ function updateBundle() {
       </div>
       ${(sel.length === 1 && !express) ? `<p class="bundle-hint">Add one more repair to save ${money(BUNDLE_DISCOUNT)}.</p>` : ''}`;
   }
-  if (label) label.textContent = sel.length === 1
+  const ctaLabelText = sel.length === 1
     ? `Book ${express ? 'NueraExpress' : 'this repair'} — ${moneyExact(final)}`
     : `Book ${sel.length} repairs${express ? ' · Express' : ''} — ${moneyExact(final)}`;
+  if (label) label.textContent = ctaLabelText;
   cta.href = waLink(bundleMsg(model, sel));
-  cta.setAttribute('aria-label', `Book ${sel.length} selected repair${sel.length === 1 ? '' : 's'}${express ? ' (NueraExpress)' : ''} for ${model} on WhatsApp`);
+  cta.setAttribute('aria-label', `${ctaLabelText} for ${model} on WhatsApp`);
 }
 
 function optionsHTML(g, gi) {
