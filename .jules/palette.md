@@ -4,3 +4,6 @@
 ## 2024-07-24 - [Visual feedback for async clipboard actions]
 **Learning:** The existing "Copy quote" button relied solely on a separate `aria-live` region (`#share-feedback`) for confirmation. While great for screen readers, sighted users experience a disconnect because the element they interacted with (the button) didn't visually react beyond a standard active state.
 **Action:** When implementing copy-to-clipboard interactions, temporarily swap the button's icon to a checkmark and apply a success tint. This anchors the visual feedback directly to the user's point of focus, while maintaining the separate `aria-live` region for robust accessibility without redundant screen reader announcements.
+## 2024-07-25 - [Replace literal "×" characters with SVG icons]
+**Learning:** Using the literal text character "×" for close or clear buttons causes inconsistent scaling across different platforms/browsers and presents accessibility issues because screen readers may misinterpret it (e.g., reading it aloud as "multiply").
+**Action:** Always use proper inline SVG icons for UI actions like "close" or "clear". When adding secondary icons to components that already use a generic `svg` CSS selector (like a search bar with a magnifying glass), ensure proper CSS scoping (e.g., `> svg:first-child`) to prevent styles from bleeding into the new auxiliary icons.
