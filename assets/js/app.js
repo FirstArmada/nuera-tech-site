@@ -323,33 +323,53 @@ const BRAND_RANK = Object.fromEntries(BRANDS.filter((b) => b.id !== 'all').map((
 // Approximate release year from a model name. iPads (and dated iPhone SE) carry an
 // explicit "(YYYY)"; otherwise the generation number maps to a year per family
 // (iPhone n→2008+n, Galaxy S/Note→2000+n, Z Flip/Fold→2018+n, Pixel→2015+n, Tab→2014+n).
+const _yearParenRegex = /\((\d{4})\)/;
+const _yearIphoneAirRegex = /iphone air/;
+const _yearIphoneXsXrRegex = /iphone xs|iphone xr/;
+const _yearIphoneXRegex = /iphone x\b/;
+const _yearIphoneSeRegex = /iphone se/;
+const _yearDigitsRegex = /\d+/;
+const _yearGalaxyZRegex = /galaxy z (flip|fold)/;
+const _yearXcoverRegex = /xcover/;
+const _yearGalaxyTabRegex = /galaxy tab/;
+const _yearGalaxySNoteRegex = /galaxy (s|note)/;
+const _yearPixelRegex = /pixel/;
+const _yearIphoneRegex = /iphone/;
+
 function deviceYear(model) {
-  const paren = model.match(/\((\d{4})\)/);
+  const paren = model.match(_yearParenRegex);
   if (paren) return +paren[1];
   const m = model.toLowerCase();
-  if (/iphone air/.test(m)) return 2025;
-  if (/iphone xs|iphone xr/.test(m)) return 2018;
-  if (/iphone x\b/.test(m)) return 2017;
-  if (/iphone se/.test(m)) return 2016;
-  const n = parseInt((model.match(/\d+/) || ['0'])[0], 10) || 0;
-  if (/galaxy z (flip|fold)/.test(m)) return 2018 + n;
-  if (/xcover/.test(m)) return 2016 + n;
-  if (/galaxy tab/.test(m)) return 2014 + n;
-  if (/galaxy (s|note)/.test(m)) return 2000 + n;
-  if (/pixel/.test(m)) return 2015 + n;
-  if (/iphone/.test(m)) return 2008 + n;
+  if (_yearIphoneAirRegex.test(m)) return 2025;
+  if (_yearIphoneXsXrRegex.test(m)) return 2018;
+  if (_yearIphoneXRegex.test(m)) return 2017;
+  if (_yearIphoneSeRegex.test(m)) return 2016;
+  const n = parseInt((model.match(_yearDigitsRegex) || ['0'])[0], 10) || 0;
+  if (_yearGalaxyZRegex.test(m)) return 2018 + n;
+  if (_yearXcoverRegex.test(m)) return 2016 + n;
+  if (_yearGalaxyTabRegex.test(m)) return 2014 + n;
+  if (_yearGalaxySNoteRegex.test(m)) return 2000 + n;
+  if (_yearPixelRegex.test(m)) return 2015 + n;
+  if (_yearIphoneRegex.test(m)) return 2008 + n;
   return 1900 + n;
 }
 
 // Within one brand+year, float the higher-end / later-positioned variant up.
+const _tierProMaxUltraRegex = /pro max|ultra/;
+const _tierFoldProXlRegex = /\bfold\b|pro xl/;
+const _tierProRegex = /\bpro\b/;
+const _tierPlusFlipRegex = /\bplus\b|\+|\bflip\b/;
+const _tierEdgeRegex = /edge/;
+const _tierFeSeMiniLiteRegex = /\bfe\b|\bse\b|\bmini\b|lite|xcover|\d+e\b/;
+
 function tierWeight(model) {
   const m = model.toLowerCase();
-  if (/pro max|ultra/.test(m)) return 6;
-  if (/\bfold\b|pro xl/.test(m)) return 5;
-  if (/\bpro\b/.test(m)) return 4;
-  if (/\bplus\b|\+|\bflip\b/.test(m)) return 3;
-  if (/edge/.test(m)) return 2;
-  if (/\bfe\b|\bse\b|\bmini\b|lite|xcover|\d+e\b/.test(m)) return 1;
+  if (_tierProMaxUltraRegex.test(m)) return 6;
+  if (_tierFoldProXlRegex.test(m)) return 5;
+  if (_tierProRegex.test(m)) return 4;
+  if (_tierPlusFlipRegex.test(m)) return 3;
+  if (_tierEdgeRegex.test(m)) return 2;
+  if (_tierFeSeMiniLiteRegex.test(m)) return 1;
   return 2;
 }
 
