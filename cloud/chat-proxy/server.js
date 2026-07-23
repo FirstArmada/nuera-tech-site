@@ -79,4 +79,11 @@ app.post('/chat', async (req, res) => {
   }
 });
 
+// Catch all middleware errors (e.g. from cors or express.json) to prevent Express from
+// leaking stack traces and server file paths in its default HTML error response.
+app.use((err, req, res, next) => {
+  const status = err.status || (err.message === 'origin not allowed' ? 403 : 500);
+  res.status(status).json({ error: status === 403 ? 'Forbidden' : (status === 400 ? 'Bad Request' : 'Internal Server Error') });
+});
+
 app.listen(PORT, () => console.log(`nuera-chat-proxy on :${PORT} — ${ALLOWED.size} allowed origin(s)`));
