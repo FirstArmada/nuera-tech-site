@@ -72,9 +72,13 @@ const STYLE = `
 @media (prefers-reduced-motion: no-preference){.nt-chat-dots span{animation:nt-blink 1.2s infinite}}
 .nt-chat-dots span:nth-child(2){animation-delay:.2s}.nt-chat-dots span:nth-child(3){animation-delay:.4s}
 @keyframes nt-blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@keyframes nt-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: no-preference){.nt-chat-spinner{animation:nt-spin 1s linear infinite}}
 `;
 
 const state = { open: false, busy: false, history: [] };
+const SEND_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>';
+const SPINNER_SVG = '<svg class="nt-chat-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>';
 let panel, logEl, inputEl, sendEl, launchEl, lastFocus;
 
 function init() {
@@ -119,7 +123,7 @@ function buildPanel() {
       <input type="text" autocomplete="off" maxlength="1000"
         aria-label="Ask about a repair price" placeholder="e.g. iPhone 14 screen price?">
       <button type="submit" aria-label="Send message">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        ${SEND_SVG}
       </button>
     </form>`;
   document.body.appendChild(panel);
@@ -203,6 +207,7 @@ function setBusy(b) {
   state.busy = b;
   sendEl.disabled = b;
   inputEl.disabled = b;
+  sendEl.innerHTML = b ? SPINNER_SVG : SEND_SVG;
 }
 
 async function streamChat(messages, onDelta) {
