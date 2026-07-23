@@ -4,3 +4,6 @@
 ## 2024-07-24 - [Visual feedback for async clipboard actions]
 **Learning:** The existing "Copy quote" button relied solely on a separate `aria-live` region (`#share-feedback`) for confirmation. While great for screen readers, sighted users experience a disconnect because the element they interacted with (the button) didn't visually react beyond a standard active state.
 **Action:** When implementing copy-to-clipboard interactions, temporarily swap the button's icon to a checkmark and apply a success tint. This anchors the visual feedback directly to the user's point of focus, while maintaining the separate `aria-live` region for robust accessibility without redundant screen reader announcements.
+## 2024-07-26 - Literal text characters vs SVGs for interactive icons
+**Learning:** Using literal text characters like `×` for interactive UI icons (such as 'close' or 'clear' buttons) causes inconsistent scaling across platforms and devices. Furthermore, screen readers can misinterpret these characters, sometimes reading `×` as 'multiply', leading to confusion for users relying on assistive technologies.
+**Action:** Always use inline SVG elements rather than literal text characters for interactive UI icons. This ensures consistent cross-platform scaling and provides clear semantics, preventing screen readers from misinterpreting the visual symbols.
